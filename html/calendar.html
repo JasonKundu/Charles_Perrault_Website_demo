@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendrier scolaire — École Charles-Perrault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/calendar.css">
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="ph grey">
+  <div class="container">
+    <div class="eyebrow">L'École · Calendrier</div>
+    <h1 class="display" style="color:var(--char)">Calendrier <em>scolaire</em><br>2025–2026.</h1>
+    <p style="color:var(--gm)">Retrouvez toutes les dates importantes : congés, bulletins, activités spéciales et événements.</p>
+  </div>
+</div>
+
+<div class="section" style="background:var(--warm)">
+  <div class="container">
+    <div class="cal-grid">
+
+      <!-- LEFT: calendar + year table -->
+      <div>
+        <div class="cal-month">
+          <div class="cal-month-hdr">
+            <div class="cal-month-name" id="calMonthName">Mars 2026</div>
+            <div class="cal-month-nav">
+              <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+              <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+            </div>
+          </div>
+          <div class="cal-days-hdr">
+            <div class="cal-day-name">Lun</div><div class="cal-day-name">Mar</div>
+            <div class="cal-day-name">Mer</div><div class="cal-day-name">Jeu</div>
+            <div class="cal-day-name">Ven</div>
+            <div class="cal-day-name" style="opacity:.4">Sam</div>
+            <div class="cal-day-name" style="opacity:.4">Dim</div>
+          </div>
+          <div class="cal-days" id="calDays"></div>
+        </div>
+
+        <div style="margin-top:36px">
+          <div class="eyebrow">Dates importantes</div>
+          <h3 class="display" style="margin-bottom:20px">Année <em>2025–2026</em></h3>
+          <div class="year-table">
+            <div class="year-table-hdr">
+              <span>Date</span><span>Événement</span><span>Type</span>
+            </div>
+            <div id="yearList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: event detail panel -->
+      <div>
+        <div class="eyebrow" id="sideEyebrow">Ce mois-ci</div>
+        <h3 class="display" style="margin-bottom:4px" id="sidePanelTitle">Événements <em>à venir.</em></h3>
+        <p style="font-size:13px;color:var(--gm);margin-bottom:20px" id="sidePanelSub">Cliquez sur une date colorée pour voir les détails.</p>
+
+        <!-- Detail card (shown when a day is clicked) -->
+        <div id="dayDetailCard" style="display:none;margin-bottom:20px;animation:fadeUp .25s ease">
+          <div class="ev-side" style="border-color:var(--red)">
+            <div class="ev-side-hdr" id="ddHdr"></div>
+            <div class="ev-side-body">
+              <div class="ev-side-title" id="ddTitle"></div>
+              <p id="ddDesc" style="font-size:13px;color:var(--gm);margin-top:6px;line-height:1.55"></p>
+              <span class="ev-side-type" id="ddChip"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="events-list-side" id="evSideList"></div>
+
+        <div class="legend">
+          <div class="legend-title">Légende</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#C1121F"></div>Congé scolaire</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#16a34a"></div>Activité spéciale</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#713f12"></div>Remise de bulletin</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#1d4ed8"></div>Portes ouvertes / Événement</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="footer-mount"></div>
+<script src="../css/shared.js"></script>
+<script>
+const calEvents = [
+  { month:0,  day:6,  title:"Rentrée scolaire",          type:"school",   desc:"Premier jour de la rentrée 2025–2026. Accueil des élèves de 8h45." },
+  { month:0,  day:27, title:"Congé pédagogique",          type:"holiday",  desc:"Journée sans élèves. L'équipe enseignante est en formation pédagogique." },
+  { month:1,  day:17, title:"Relâche scolaire",           type:"holiday",  desc:"Semaine de relâche du 17 au 21 février 2026. L'école est fermée." },
+  { month:2,  day:14, title:"Portes ouvertes 2026",       type:"special",  desc:"Rencontrez la direction et visitez l'école. Inscriptions requises. De 9h à 12h." },
+  { month:2,  day:20, title:"Journée sans élèves",        type:"holiday",  desc:"Journée pédagogique. Pas de cours. Service de garde disponible sur réservation." },
+  { month:3,  day:2,  title:"Congé de Pâques",            type:"holiday",  desc:"Congé du 2 au 6 avril 2026 inclusivement." },
+  { month:3,  day:28, title:"Remise de bulletin",         type:"bulletin", desc:"Transmission du 3e bulletin aux parents. Rencontres parents-enseignants disponibles." },
+  { month:4,  day:28, title:"Journée sportive",           type:"special",  desc:"Grande journée de sports extérieurs pour tous les cycles. Tenue sportive obligatoire." },
+  { month:5,  day:20, title:"Fête de fin d'année",        type:"special",  desc:"Célébration de fin d'année, remise des diplômes 6e année. Familles bienvenues." },
+  { month:5,  day:24, title:"Dernier jour d'école",       type:"school",   desc:"Dernier jour de classe de l'année scolaire 2025–2026." },
+];
+const yearEvents = [
+  { date:"6 sep 2025",  name:"Rentrée scolaire",          type:"school"   },
+  { date:"27 oct 2025", name:"Congé pédagogique",          type:"holiday"  },
+  { date:"25 déc 2025", name:"Congé des Fêtes",            type:"holiday"  },
+  { date:"17 fév 2026", name:"Relâche scolaire",            type:"holiday"  },
+  { date:"14 mar 2026", name:"Portes ouvertes 2026",        type:"special"  },
+  { date:"2 avr 2026",  name:"Congé de Pâques",             type:"holiday"  },
+  { date:"28 avr 2026", name:"Remise de bulletin",          type:"bulletin" },
+  { date:"28 mai 2026", name:"Journée sportive",            type:"special"  },
+  { date:"20 jun 2026", name:"Fête de fin d'année",         type:"special"  },
+  { date:"24 jun 2026", name:"Dernier jour de classe",      type:"school"   },
+];
+
+const monthNames  = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const typeLabel   = { school:'École', holiday:'Congé', special:'Activité', bulletin:'Bulletin' };
+const typeClass   = { school:'yc-school', holiday:'yc-holiday', special:'yc-special', bulletin:'yc-bulletin' };
+const typeSideClass = { school:'', holiday:'', special:'gr', bulletin:'am' };
+const typeColors  = { school:'#1d4ed8', holiday:'#C1121F', special:'#16a34a', bulletin:'#713f12' };
+
+let calYear = 2026, calMonth = 2, selectedDay = null;
+
+function changeMonth(dir) {
+  calMonth += dir;
+  if (calMonth < 0)  { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0;  calYear++; }
+  selectedDay = null;
+  document.getElementById('dayDetailCard').style.display = 'none';
+  renderCal();
+}
+
+function selectDay(day, ev) {
+  selectedDay = day;
+  /* highlight selected */
+  document.querySelectorAll('.cday').forEach(d => d.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  /* show detail card */
+  const card  = document.getElementById('dayDetailCard');
+  const mon   = monthNames[calMonth].slice(0,3);
+  document.getElementById('ddHdr').innerHTML =
+    `<div class="ev-side-day">${day}</div><div class="ev-side-mon">${mon} ${calYear}</div>`;
+  document.getElementById('ddTitle').textContent  = ev.title;
+  document.getElementById('ddDesc').textContent   = ev.desc;
+  const chip = document.getElementById('ddChip');
+  chip.textContent  = typeLabel[ev.type];
+  chip.className    = 'ev-side-type ' + typeSideClass[ev.type];
+  card.style.display = 'block';
+  /* update side panel heading */
+  document.getElementById('sideEyebrow').textContent  = mon + ' ' + calYear;
+  document.getElementById('sidePanelTitle').innerHTML = `Détail du <em>${day} ${mon}</em>`;
+  document.getElementById('sidePanelSub').textContent = 'Cliquez sur un autre jour pour changer.';
+}
+
+function renderCal() {
+  document.getElementById('calMonthName').textContent = monthNames[calMonth] + ' ' + calYear;
+  const firstDay    = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const offset      = firstDay === 0 ? 6 : firstDay - 1;
+  const today       = new Date();
+  const eventsMap   = {};
+  calEvents.filter(e => e.month === calMonth).forEach(e => { eventsMap[e.day] = e; });
+
+  let html = '';
+  for (let i = 0; i < offset; i++) html += '<div class="cday other-month"></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const isToday = d === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear();
+    const ev      = eventsMap[d];
+    const col     = (offset + d - 1) % 7;
+    const isOff   = col === 5 || col === 6;
+    let cls = 'cday';
+    if (isToday) cls += ' today';
+    if (ev)      cls += ' has-event';
+    if (isOff)   cls += ' off';
+    if (d === selectedDay) cls += ' selected';
+
+    const onclick = ev && !isOff
+      ? `onclick="selectDay(${d}, calEvents.find(e=>e.month===${calMonth}&&e.day===${d}))"`
+      : '';
+    const dot = ev && !isOff
+      ? `<span class="cday-type-dot" style="background:${typeColors[ev.type]}"></span>`
+      : '';
+    html += `<div class="${cls}" ${onclick}>${d}${dot}</div>`;
+  }
+  document.getElementById('calDays').innerHTML = html;
+
+  /* Side events list */
+  const upcoming = calEvents.filter(e => e.month === calMonth);
+  const sideHtml = upcoming.length
+    ? upcoming.map(e => `
+        <div class="ev-side" style="cursor:pointer" onclick="selectDay(${e.day}, calEvents.find(ev=>ev.month===${calMonth}&&ev.day===${e.day}))">
+          <div class="ev-side-hdr">
+            <div class="ev-side-day">${e.day}</div>
+            <div class="ev-side-mon">${monthNames[calMonth].slice(0,3)}</div>
+          </div>
+          <div class="ev-side-body">
+            <div class="ev-side-title">${e.title}</div>
+            <span class="ev-side-type ${typeSideClass[e.type]}">${typeLabel[e.type]}</span>
+          </div>
+        </div>`).join('')
+    : '<p style="font-size:13px;color:var(--gm);padding:10px 0">Aucun événement ce mois-ci.</p>';
+
+  if (!selectedDay) {
+    document.getElementById('evSideList').innerHTML = sideHtml;
+    document.getElementById('sideEyebrow').textContent = 'Ce mois-ci';
+    document.getElementById('sidePanelTitle').innerHTML = "Événements <em>à venir.</em>";
+    document.getElementById('sidePanelSub').textContent = 'Cliquez sur une date colorée pour voir les détails.';
+  }
+
+  /* Year list */
+  document.getElementById('yearList').innerHTML = yearEvents.map(e => `
+    <div class="year-row">
+      <span class="year-row-date">${e.date}</span>
+      <span class="year-row-name">${e.name}</span>
+      <span class="year-row-chip ${typeClass[e.type]}">${typeLabel[e.type]}</span>
+    </div>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', renderCal);
+</script>
+</body>
+</html>

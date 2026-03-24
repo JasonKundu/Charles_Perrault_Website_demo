@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission — École Charles-Perrault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/admission.css">
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<div class="ph red">
+  <div class="container">
+    <div class="ph-eyebrow-lt">Rejoindre l'ECP</div>
+    <h1 class="display" style="color:#fff;max-width:580px">Bienvenue dans<br><em style="opacity:.82">la famille ECP.</em></h1>
+    <p>Nous accueillons des enfants de la maternelle à la 6e année. Notre processus est simple et notre équipe vous accompagne à chaque étape.</p>
+  </div>
+</div>
+
+<div class="section" style="background:var(--warm)">
+  <div class="container">
+
+    <!-- DOCUMENTS FIRST — mobile sees this before the form -->
+    <div class="adm-docs-banner">
+      <div class="adm-docs-icon">📋</div>
+      <div class="adm-docs-content">
+        <div class="adm-docs-title">Documents à prévoir avant de remplir le formulaire</div>
+        <div class="adm-docs-grid">
+          <div class="adm-doc-item"><span class="adm-doc-arrow">→</span>Acte de naissance de l'enfant</div>
+          <div class="adm-doc-item"><span class="adm-doc-arrow">→</span>Dernier bulletin scolaire <span style="color:var(--gm);font-size:12px">(si disponible)</span></div>
+          <div class="adm-doc-item"><span class="adm-doc-arrow">→</span>Preuve de résidence</div>
+          <div class="adm-doc-item"><span class="adm-doc-arrow">→</span>Carte d'assurance maladie de l'enfant</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWO COLUMNS: steps left, form right -->
+    <div class="adm-layout-grid">
+
+      <!-- Steps -->
+      <div class="adm-steps-col">
+        <div class="eyebrow">Le processus</div>
+        <h2 class="display">4 étapes <em>simples.</em></h2>
+        <div class="proc-steps">
+          <div class="pstep">
+            <div class="pnum">1</div>
+            <div><div class="ptit">Soumettez votre demande</div><p class="pdsc">Remplissez le formulaire ci-contre. Notre équipe vous contacte dans les 48h ouvrables.</p></div>
+          </div>
+          <div class="pstep">
+            <div class="pnum">2</div>
+            <div><div class="ptit">Rencontre avec la direction</div><p class="pdsc">Une rencontre chaleureuse pour faire connaissance et visiter l'école ensemble.</p></div>
+          </div>
+          <div class="pstep">
+            <div class="pnum">3</div>
+            <div><div class="ptit">Rencontre avec l'enfant</div><p class="pdsc">Une courte rencontre dans une ambiance détendue. Pas un examen — une découverte mutuelle.</p></div>
+          </div>
+          <div class="pstep">
+            <div class="pnum">4</div>
+            <div><div class="ptit">Confirmation et inscription</div><p class="pdsc">Bienvenue! Nous vous guidons pour finaliser tous les documents d'inscription.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-glow">
+        <div class="form-glow-inner">
+          <div class="form-card-inner">
+            <div class="ftit">Demande d'information</div>
+            <div class="frow">
+              <div class="fgrp"><label class="flbl">Prénom du parent</label><input type="text" class="finp" placeholder="Marie"></div>
+              <div class="fgrp"><label class="flbl">Nom de famille</label><input type="text" class="finp" placeholder="Tremblay"></div>
+            </div>
+            <div class="fgrp"><label class="flbl">Courriel</label><input type="email" class="finp" placeholder="marie@exemple.ca"></div>
+            <div class="fgrp"><label class="flbl">Téléphone</label><input type="tel" class="finp" placeholder="(514) 000-0000"></div>
+            <div class="frow">
+              <div class="fgrp"><label class="flbl">Prénom de l'enfant</label><input type="text" class="finp" placeholder="Léa"></div>
+              <div class="fgrp">
+                <label class="flbl">Niveau souhaité</label>
+                <select class="fsel">
+                  <option>Maternelle</option><option>1re année</option><option>2e année</option>
+                  <option>3e année</option><option>4e année</option><option>5e année</option><option>6e année</option>
+                </select>
+              </div>
+            </div>
+            <div class="fgrp"><label class="flbl">Message (optionnel)</label><textarea class="finp" rows="3" placeholder="Questions, contexte particulier..."></textarea></div>
+            <button class="btn btn-red" style="width:100%;justify-content:center;margin-top:6px">Envoyer ma demande →</button>
+            <p class="form-note">Réponse dans les 48h ouvrables. Vos informations restent confidentielles.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="section-sm" style="background:var(--gbg)">
+  <div class="container">
+    <div class="eyebrow">Questions fréquentes</div>
+    <h2 class="display" style="margin-bottom:32px">Ce que vous <em>voulez savoir.</em></h2>
+    <div class="g3">
+      <div style="background:#fff;border-radius:var(--r);padding:26px;border:1.5px solid var(--gl)">
+        <div style="font-size:16px;font-weight:600;color:var(--char);margin-bottom:8px">Quand ouvrent les inscriptions?</div>
+        <p style="font-size:14px;color:var(--gm);line-height:1.65">Les demandes d'admission pour la rentrée suivante sont acceptées à partir de septembre. Les Portes ouvertes sont le meilleur moment pour commencer.</p>
+      </div>
+      <div style="background:#fff;border-radius:var(--r);padding:26px;border:1.5px solid var(--gl)">
+        <div style="font-size:16px;font-weight:600;color:var(--char);margin-bottom:8px">Y a-t-il des frais de scolarité?</div>
+        <p style="font-size:14px;color:var(--gm);line-height:1.65">Oui, l'ECP est une école privée. Des subventions gouvernementales réduisent toutefois les coûts. Contactez-nous pour les détails actuels.</p>
+      </div>
+      <div style="background:#fff;border-radius:var(--r);padding:26px;border:1.5px solid var(--gl)">
+        <div style="font-size:16px;font-weight:600;color:var(--char);margin-bottom:8px">Mon enfant doit-il parler français?</div>
+        <p style="font-size:14px;color:var(--gm);line-height:1.65">L'enseignement est en français international. Les enfants d'autres langues maternelles sont bienvenus et s'intègrent très bien grâce à notre approche bienveillante.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-mount"></div>
+<script src="../css/shared.js"></script>
+</body>
+</html>

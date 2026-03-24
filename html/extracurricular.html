@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activités parascolaires — École Charles-Perrault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/extracurricular.css">
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<!-- HERO -->
+<div class="ph dark">
+  <div class="container">
+    <div class="ph-eyebrow-lt">Services · Vie étudiante</div>
+    <h1 class="display" style="color:#fff">Activités <em style="color:#e8848a">parascolaires.</em></h1>
+    <p>12 activités pour que chaque enfant découvre sa passion — sport, arts, sciences, musique et langues.</p>
+    <div class="act-hero-tags" id="filterTags">
+      <button class="atag active" data-filter="all">Tout</button>
+      <button class="atag" data-filter="sport">Sport</button>
+      <button class="atag" data-filter="arts">Arts</button>
+      <button class="atag" data-filter="sciences">Sciences</button>
+      <button class="atag" data-filter="langues">Langues</button>
+      <button class="atag" data-filter="musique">Musique</button>
+    </div>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="section" style="background:var(--warm)">
+  <div class="container">
+    <div class="eyebrow">Toutes les activités</div>
+    <h2 class="display">Pour chaque <em>talent.</em></h2>
+    <div class="act-grid" id="actGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="act-modal-overlay hidden" id="actModal">
+  <div class="act-modal" id="actModalContent"></div>
+</div>
+
+<div id="footer-mount"></div>
+<script src="../css/shared.js"></script>
+<script>
+/*
+  INSCRIPTIONS_OPEN = false  → all "S'inscrire" buttons show "Inscriptions fermées"
+  INSCRIPTIONS_OPEN = true   → all buttons are active red
+  Per-activity override: add   inscriptionOverride: true/false
+*/
+const INSCRIPTIONS_OPEN = false;
+const INSCRIPTION_DATE  = "1er septembre 2026";
+
+const ACTIVITIES = [
+  {
+    id: 'codeurs',
+    title: 'Codeurs en Herbe',
+    category: 'sciences',
+    categoryLabel: 'Sciences · Technologie',
+    emoji: '💻',
+    bannerBg: '#0d1f35',
+    desc: 'En partenariat avec Valde Industries, les élèves apprennent à coder en Python et créent leurs propres jeux et programmes dans une ambiance fun et collaborative.',
+    teacher: { name: 'Jason Kundu', role: 'Fondateur Valde Industries · Développeur full-stack', emoji: '💻' },
+    groups: [
+      { name: 'Groupe A — 1er et 2e cycle', ages: '1re–4e année', schedule: 'Mercredi 12h00–12h55', spots: '12 places', full: false },
+      { name: 'Groupe B — 3e cycle',        ages: '5e–6e année',  schedule: 'Mercredi 13h00–13h55', spots: '8 places',  full: false },
+    ],
+    program: [
+      'Introduction à la logique de programmation',
+      'Python débutant : variables, conditions, boucles',
+      'Création d\'un jeu simple (ex : devine le nombre)',
+      'Mini-projet personnel (calculatrice, quiz, animation)',
+      'Présentation des projets aux parents',
+    ],
+    gallery: ['💻','🐍','🎮','🚀'],
+    galleryBgs: ['#0d1f35','#1a3354','#e0f2fe','#dcfce7'],
+    price: 120,
+    priceNote: 'par session (10 semaines) · aucun matériel requis',
+  },
+  {
+    id: 'soccer',
+    title: 'Soccer en salle',
+    category: 'sport',
+    categoryLabel: 'Sport',
+    emoji: '⚽',
+    bannerBg: '#dcfce7',
+    desc: 'Techniques de base, jeu collectif et tournois en salle. Une activité physique complète qui développe la coordination et l\'esprit d\'équipe.',
+    teacher: { name: 'M. Rodrigues', role: 'Entraîneur certifié Soccer Québec', emoji: '⚽' },
+    groups: [
+      { name: 'Groupe A — Débutants', ages: '1re–3e année', schedule: 'Lundi 15h45–16h45',   spots: '12 places', full: false },
+      { name: 'Groupe B — Avancés',   ages: '4e–6e année',  schedule: 'Mercredi 15h45–16h45', spots: 'Complet',   full: true  },
+    ],
+    program: [
+      'Techniques de base : dribble, passe, tir',
+      'Exercices de coordination et d\'agilité',
+      'Petits matchs et tournois internes',
+      'Notions d\'esprit sportif et de fair-play',
+      'Mini-tournoi de fin de session',
+    ],
+    gallery: ['⚽','🏃','👟','🥇'],
+    galleryBgs: ['#dcfce7','#fef3c7','#e0f2fe','#fce7f3'],
+    price: 120,
+    priceNote: 'par session (10 semaines)',
+  },
+  {
+    id: 'yoga',
+    title: 'Yoga',
+    category: 'arts',
+    categoryLabel: 'Bien-être',
+    emoji: '🧘',
+    bannerBg: '#f3e8ff',
+    desc: 'Postures, respiration et pleine conscience adaptées aux enfants. Une activité douce qui améliore la concentration et réduit le stress.',
+    teacher: { name: 'Mme Lefebvre', role: 'Instructrice certifiée yoga enfants', emoji: '🧘' },
+    groups: [
+      { name: 'Groupe unique', ages: '1re–6e année', schedule: 'Mardi 15h45–16h30', spots: '14 places', full: false },
+    ],
+    program: [
+      'Introduction aux postures de base (asanas)',
+      'Exercices de respiration (pranayama)',
+      'Relaxation guidée et visualisation',
+      'Pleine conscience et gestion des émotions',
+      'Mini séance de méditation en fin de cours',
+    ],
+    gallery: ['🧘','🌸','🌿','💜'],
+    galleryBgs: ['#f3e8ff','#fce7f3','#dcfce7','#e0f2fe'],
+    price: 90,
+    priceNote: 'par session (10 semaines)',
+  },
+  {
+    id: 'karate',
+    title: 'Karaté sportif',
+    category: 'sport',
+    categoryLabel: 'Sport · Arts martiaux',
+    emoji: '🥋',
+    bannerBg: '#fef3c7',
+    desc: 'Discipline, respect et dépassement de soi. Le karaté forge le caractère et développe la confiance en soi dès le plus jeune âge.',
+    teacher: { name: 'M. Tanaka', role: 'Ceinture noire 3e dan · Instructeur certifié', emoji: '🥋' },
+    groups: [
+      { name: 'Groupe A — Novices',       ages: '1re–3e année', schedule: 'Jeudi 15h45–16h45',    spots: '10 places', full: false },
+      { name: 'Groupe B — Intermédiaires',ages: '4e–6e année',  schedule: 'Vendredi 15h45–16h45', spots: '3 places',  full: false },
+    ],
+    program: [
+      'Positions de base et déplacements (kihon)',
+      'Enchaînements de techniques (kata)',
+      'Introduction au combat ritualisé (kumite)',
+      'Étiquette du dojo et valeurs du karaté',
+      'Préparation aux examens de ceinture',
+    ],
+    gallery: ['🥋','🎽','🏅','⭐'],
+    galleryBgs: ['#fef3c7','#dcfce7','#fce7f3','#f3e8ff'],
+    price: 130,
+    priceNote: 'par session (10 semaines)',
+  },
+  {
+    id: 'tennis',
+    title: 'Tennis',
+    category: 'sport',
+    categoryLabel: 'Sport · Raquette',
+    emoji: '🎾',
+    bannerBg: '#fef9c3',
+    desc: 'Technique, coordination et mental — le tennis est un sport complet qui développe la concentration et la motricité fine.',
+    teacher: { name: 'Mme Bouchard', role: 'Entraîneur Tennis Canada · Niveau 2', emoji: '🎾' },
+    groups: [
+      { name: 'Débutants',      ages: '2e–4e année', schedule: 'Mardi 16h00–17h00', spots: '8 places', full: false },
+      { name: 'Intermédiaires', ages: '4e–6e année', schedule: 'Jeudi 16h00–17h00', spots: 'Complet',  full: true  },
+    ],
+    program: [
+      'Prise de raquette et position de base',
+      'Coup droit, revers et service',
+      'Échanges et jeux coopératifs',
+      'Règles du jeu et comptage des points',
+      'Petits matchs en fin de session',
+    ],
+    gallery: ['🎾','🏟️','🎽','🏅'],
+    galleryBgs: ['#fef9c3','#dcfce7','#e0f2fe','#fce7f3'],
+    price: 140,
+    priceNote: 'par session (10 semaines)',
+  },
+  {
+    id: 'echecs',
+    title: 'Échecs et maths',
+    category: 'sciences',
+    categoryLabel: 'Logique · Stratégie',
+    emoji: '♟️',
+    bannerBg: '#f1f5f9',
+    desc: 'Les échecs, c\'est de la stratégie, de la logique et des mathématiques déguisés en jeu. Améliore la concentration et la résolution de problèmes.',
+    teacher: { name: 'M. Arsenault', role: 'Joueur classé · Enseignant de mathématiques', emoji: '♟️' },
+    groups: [
+      { name: 'Groupe unique', ages: '2e–6e année', schedule: 'Mercredi 12h00–12h45', spots: '16 places', full: false },
+    ],
+    program: [
+      'Mouvements de chaque pièce et règles du jeu',
+      'Stratégies d\'ouverture et de milieu de partie',
+      'Exercices de calcul mental intégrés',
+      'Résolution de problèmes d\'échecs (puzzles)',
+      'Tournoi interne de fin de session',
+    ],
+    gallery: ['♟️','🧠','📐','🏆'],
+    galleryBgs: ['#f1f5f9','#e0f2fe','#fef3c7','#dcfce7'],
+    price: 80,
+    priceNote: 'par session (10 semaines)',
+  },
+  {
+    id: 'sciences',
+    title: 'Sciences en Folie',
+    category: 'sciences',
+    categoryLabel: 'Sciences · Expériences',
+    emoji: '🔬',
+    bannerBg: '#e0f2fe',
+    desc: 'Explosions de bicarbonate, volcans, slime et expériences époustouflantes ! Chaque séance est un laboratoire d\'exploration où la curiosité est reine.',
+    teacher: { name: 'Mme Gagnon', role: 'Enseignante de sciences · Vulgarisatrice passionnée', emoji: '🔬' },
+    groups: [
+      { name: 'Groupe A — 1er cycle', ages: '1re–2e année', schedule: 'Lundi 12h00–12h45',   spots: '10 places', full: false },
+      { name: 'Groupe B — 2e cycle',  ages: '3e–4e année',  schedule: 'Mercredi 15h45–16h30', spots: '10 places', full: false },
+      { name: 'Groupe C — 3e cycle',  ages: '5e–6e année',  schedule: 'Vendredi 12h00–12h45', spots: '4 places',  full: false },
+    ],
+    program: [
+      'Expériences de chimie amusantes et sécuritaires',
+      'Notions de physique à travers des démonstrations',
+      'Fabrication de slime, volcan, cristaux...',
+      'Initiation à la démarche scientifique',
+      'Présentation des projets aux parents',
+    ],
+    gallery: ['🔬','⚗️','🌋','🧪'],
+    galleryBgs: ['#e0f2fe','#fef3c7','#fce7f3','#dcfce7'],
+    price: 100,
+    priceNote: 'par session (10 sem.) · matériel inclus',
+  },
+  {
+    id: 'theatre',
+    title: 'Théâtre',
+    category: 'arts',
+    categoryLabel: 'Arts · Scène',
+    emoji: '🎭',
+    bannerBg: '#fce7f3',
+    desc: 'Improvisation, mémorisation et confiance en soi sur scène. Le théâtre développe l\'expression orale, la créativité et l\'aisance en public.',
+    teacher: { name: 'Mme Côté', role: 'Comédienne professionnelle · Animatrice certifiée', emoji: '🎭' },
+    groups: [
+      { name: 'Groupe unique', ages: '3e–6e année', schedule: 'Jeudi 15h45–16h45', spots: '12 places', full: false },
+    ],
+    program: [
+      'Expression corporelle et vocale',
+      'Improvisation et jeux de rôles',
+      'Mémorisation et diction de textes',
+      'Création d\'une pièce de bout en bout',
+      'Représentation de fin de session devant les parents',
+    ],
+    gallery: ['🎭','🎬','🌟','👏'],
+    galleryBgs: ['#fce7f3','#f3e8ff','#fef3c7','#dcfce7'],
+    price: 110,
+    priceNote: 'par session (10 semaines)',
+  },
+  {
+    id: 'cinema',
+    title: 'Cinéma',
+    category: 'arts',
+    categoryLabel: 'Arts · Médias',
+    emoji: '🎬',
+    bannerBg: '#1a1a2e',
+    desc: 'Écriture, tournage, montage — les élèves créent de vrais courts-métrages de A à Z. Créativité, technologie et travail d\'équipe réunis.',
+    teacher: { name: 'M. Lavoie', role: 'Réalisateur indépendant · Arts médiatiques', emoji: '🎬' },
+    groups: [
+      { name: 'Groupe unique', ages: '4e–6e année', schedule: 'Vendredi 15h45–16h45', spots: '10 places', full: false },
+    ],
+    program: [
+      'Introduction au langage cinématographique',
+      'Écriture d\'un scénario court (5 minutes)',
+      'Tournage avec tablettes et caméras de l\'école',
+      'Montage vidéo sur logiciel adapté aux enfants',
+      'Projection officielle des courts-métrages',
+    ],
+    gallery: ['🎬','📽️','🎞️','🏆'],
+    galleryBgs: ['#1a1a2e','#0d1f35','#f3e8ff','#fce7f3'],
+    price: 120,
+    priceNote: 'par session (10 sem.) · équipement fourni',
+  },
+  {
+    id: 'couture',
+    title: 'Couture',
+    category: 'arts',
+    categoryLabel: 'Arts · Création',
+    emoji: '🧵',
+    bannerBg: '#fce7f3',
+    desc: 'Aiguille, fil et créativité illimitée ! La couture développe la motricité fine, la patience et la fierté de créer de ses propres mains.',
+    teacher: { name: 'Mme Tremblay', role: 'Couturière · Animatrice d\'ateliers textiles', emoji: '🧵' },
+    groups: [
+      { name: 'Groupe unique', ages: '3e–6e année', schedule: 'Mardi 12h00–12h45', spots: '8 places', full: false },
+    ],
+    program: [
+      'Initiation au matériel : aiguille, fil, tissu',
+      'Points de base : point de croix, point arrière',
+      'Création de mini-projets : pochette, signet',
+      'Introduction à la machine à coudre (6e année)',
+      'Présentation du projet final',
+    ],
+    gallery: ['🧵','🪡','🎀','✂️'],
+    galleryBgs: ['#fce7f3','#fef9c3','#f3e8ff','#dcfce7'],
+    price: 95,
+    priceNote: 'par session (10 sem.) · matériel inclus',
+  },
+  {
+    id: 'espagnol',
+    title: 'Espagnol',
+    category: 'langues',
+    categoryLabel: 'Langues · Culture',
+    emoji: '🌍',
+    bannerBg: '#fef3c7',
+    desc: 'Initiation à l\'espagnol avec un enseignant natif. Approche communicative, ludique et culturelle — des chansons, des jeux et des conversations.',
+    teacher: { name: 'Mme García', role: 'Locutrice native espagnole · Enseignante en langues', emoji: '🌍' },
+    groups: [
+      { name: 'Groupe A — Débutants', ages: '1re–3e année', schedule: 'Lundi 15h45–16h30',   spots: '12 places', full: false },
+      { name: 'Groupe B — Avancés',   ages: '4e–6e année',  schedule: 'Mercredi 12h00–12h45', spots: '8 places',  full: false },
+    ],
+    program: [
+      'Salutations, présentations et vocabulaire de base',
+      'Comptines, chansons et jeux de rôles',
+      'Couleurs, chiffres, famille, animaux',
+      'Mini-dialogues de la vie quotidienne',
+      'Découverte de la culture hispanique',
+    ],
+    gallery: ['🌍','🎵','🏖️','🌮'],
+    galleryBgs: ['#fef3c7','#fce7f3','#e0f2fe','#dcfce7'],
+    price: 100,
+    priceNote: 'par session (10 semaines)',
+  },
+  {
+    id: 'guitare',
+    title: 'Guitare',
+    category: 'musique',
+    categoryLabel: 'Musique · Instrument',
+    emoji: '🎸',
+    bannerBg: '#fff7ed',
+    desc: 'Apprendre la guitare développe l\'oreille musicale, la coordination et la discipline. Les élèves jouent de vraies chansons dès le premier mois.',
+    teacher: { name: 'M. Moreau', role: 'Guitariste classique et pop · 15 ans d\'expérience', emoji: '🎸' },
+    groups: [
+      { name: 'Groupe A — Mat.–2e', ages: 'Mat.–2e année', schedule: 'Mardi 15h45–16h30', spots: '8 places', full: false },
+      { name: 'Groupe B — 3e–6e',   ages: '3e–6e année',   schedule: 'Jeudi 12h00–12h45', spots: '6 places', full: false },
+    ],
+    program: [
+      'Positionnement, tenue et noms des cordes',
+      'Premiers accords de base (Do, Sol, Ré, La min.)',
+      'Rythmes simples et arpèges d\'introduction',
+      'Apprentissage de 4 à 6 chansons complètes',
+      'Mini-concert de fin de session pour les parents',
+    ],
+    gallery: ['🎸','🎵','🎶','🏅'],
+    galleryBgs: ['#fff7ed','#fef3c7','#fce7f3','#dcfce7'],
+    price: 115,
+    priceNote: 'par session (10 sem.) · guitare prêtée',
+  },
+];
+
+/* ══ RENDER CARDS ══ */
+function renderCards(filter) {
+  const grid   = document.getElementById('actGrid');
+  const toShow = ACTIVITIES.filter(a => filter === 'all' || a.category === filter);
+
+  if (!toShow.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--gm);font-size:15px">Aucune activité dans cette catégorie.</div>';
+    return;
+  }
+
+  grid.innerHTML = toShow.map(a => {
+    const open = a.inscriptionOverride !== undefined ? a.inscriptionOverride : INSCRIPTIONS_OPEN;
+    const badge = open
+      ? '<span class="insc-badge insc-open">Inscriptions ouvertes</span>'
+      : '<span class="insc-badge insc-closed">Fermées</span>';
+    const inscBtn = open
+      ? `<button class="btn-inscrire" onclick="handleInscrire('${a.id}')">S'inscrire</button>`
+      : `<button class="btn-inscrire closed" title="À partir du ${INSCRIPTION_DATE}">Inscriptions fermées</button>`;
+
+    return `
+    <div class="acard" data-category="${a.category}">
+      <div class="acard-banner" style="background:${a.bannerBg}">
+        ${a.emoji}
+        ${badge}
+      </div>
+      <div class="acard-body">
+        <div class="acard-category">${a.categoryLabel}</div>
+        <div class="acard-title">${a.title}</div>
+        <div class="acard-meta">
+          <span>👥 ${[...new Set(a.groups.map(g => g.ages))].join(' · ')}</span>
+          <span>🕐 ${a.groups.length} groupe${a.groups.length > 1 ? 's' : ''}</span>
+        </div>
+        <p class="acard-desc">${a.desc}</p>
+      </div>
+      <div class="acard-footer">
+        <button class="btn-details" onclick="openModal('${a.id}')">Voir les détails</button>
+        ${inscBtn}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ══ MODAL ══ */
+function openModal(id) {
+  const a = ACTIVITIES.find(x => x.id === id);
+  if (!a) return;
+  const open = a.inscriptionOverride !== undefined ? a.inscriptionOverride : INSCRIPTIONS_OPEN;
+
+  const galHtml = a.gallery.map((e, i) =>
+    `<div class="act-gal-item">
+       <div class="act-gal-ph" style="background:${a.galleryBgs[i]||'#f5f5f5'}">${e}</div>
+       <div class="act-gal-overlay">🔍</div>
+     </div>`).join('');
+
+  const groupsHtml = a.groups.map(g =>
+    `<div class="act-group-row">
+       <div class="act-group-name">${g.name}</div>
+       <div class="act-group-info">${g.ages}</div>
+       <div class="act-group-info">${g.schedule}</div>
+       <div class="act-group-spots${g.full?' full':''}">${g.spots}</div>
+     </div>`).join('');
+
+  const programHtml = a.program.map(p =>
+    `<div class="act-program-item">${p}</div>`).join('');
+
+  const footerHtml = open
+    ? `<div class="act-modal-price-wrap">
+         <div class="act-modal-price"><sup>$</sup>${a.price}<small>${a.priceNote}</small></div>
+       </div>
+       <button class="btn btn-out" onclick="closeModal()">Fermer</button>
+       <button class="btn btn-red" onclick="handleInscrire('${a.id}');closeModal()">S'inscrire →</button>`
+    : `<div class="act-modal-price-wrap">
+         <div class="act-modal-price"><sup>$</sup>${a.price}<small>${a.priceNote}</small></div>
+       </div>
+       <div class="insc-closed-notice">📅 Inscriptions à partir du ${INSCRIPTION_DATE}</div>
+       <button class="btn btn-out" onclick="closeModal()">Fermer</button>`;
+
+  document.getElementById('actModalContent').innerHTML = `
+    <div class="act-modal-hdr-band" style="background:${a.bannerBg}"></div>
+    <div class="act-modal-scroll">
+    <div class="act-modal-header">
+      <div class="act-modal-emoji" style="background:${a.bannerBg}">${a.emoji}</div>
+      <div style="flex:1;min-width:0">
+        <div class="act-modal-cat">${a.categoryLabel}</div>
+        <div class="act-modal-title">${a.title}</div>
+        <div class="act-modal-tags">
+          ${[...new Set(a.groups.map(g=>g.ages))].map(ag=>`<span class="act-modal-tag">👥 ${ag}</span>`).join('')}
+          <span class="act-modal-tag">🕐 ${a.groups.length} groupe${a.groups.length>1?'s':''}</span>
+          ${open?'<span class="act-modal-tag" style="background:#dcfce7;color:#166534;border-color:#86efac">✓ Ouvert</span>':''}
+        </div>
+      </div>
+      <div class="act-modal-close" onclick="closeModal()">×</div>
+    </div>
+    <div class="act-modal-body">
+      <p style="font-size:16px;color:var(--gm);line-height:1.75;margin-bottom:24px">${a.desc}</p>
+      <div class="act-modal-sec">
+        <div class="act-modal-sec-title">Responsable</div>
+        <div class="act-teacher">
+          <div class="act-teacher-avatar">${a.teacher.emoji}</div>
+          <div><div class="act-teacher-name">${a.teacher.name}</div><div class="act-teacher-role">${a.teacher.role}</div></div>
+        </div>
+      </div>
+      <div class="act-modal-sec">
+        <div class="act-modal-sec-title">Groupes et horaires</div>
+        <div class="act-groups">${groupsHtml}</div>
+      </div>
+      <div class="act-modal-sec">
+        <div class="act-modal-sec-title">Aperçu du programme</div>
+        <div class="act-program-list">${programHtml}</div>
+      </div>
+      <div class="act-modal-sec">
+        <div class="act-modal-sec-title">Galerie</div>
+        <div class="act-mini-gallery">${galHtml}</div>
+        <p style="font-size:12px;color:var(--gm);margin-top:8px;text-align:center">Photos à venir — remplacées par les vraies lors du lancement</p>
+      </div>
+    </div>
+    </div><!-- /act-modal-scroll -->
+    <div class="act-modal-footer">${footerHtml}</div>`;
+
+  document.getElementById('actModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('actModal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function handleInscrire(id) {
+  if (!INSCRIPTIONS_OPEN) return;
+  alert('Redirection vers le formulaire d\'inscription.\n(Fonctionnalité complète en Phase 2)');
+}
+
+/* Filters */
+document.getElementById('filterTags').addEventListener('click', e => {
+  const btn = e.target.closest('.atag');
+  if (!btn) return;
+  document.querySelectorAll('.atag').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(btn.dataset.filter);
+});
+
+/* Close modal on overlay click or Escape */
+document.getElementById('actModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('actModal')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* Init */
+renderCards('all');
+</script>
+</body>
+</html>

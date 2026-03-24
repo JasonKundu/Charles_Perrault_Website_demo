@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>Administration — ECP</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../css/global.css" />
+        <link rel="stylesheet" href="../css/admin.css" />
+        <link rel="stylesheet" href="../css/posts.css" />
+    </head>
+    <body>
+        <!-- ═══ TOPBAR ═══ -->
+        <div class="adm-bar">
+            <div class="adm-logo">
+                <img
+                    src="../assets/charles-perrault-logo.png"
+                    alt="ECP"
+                    style="display: none"
+                    onload="
+                        this.style.display = 'block';
+                        this.nextElementSibling.style.display = 'none';
+                    "
+                    onerror="
+                        this.style.cssText = 'display:none !important';
+                        this.nextElementSibling.style.display = 'flex';
+                    "
+                />
+                <div class="adm-crest" style="display: flex">É</div>
+                <span>Administration</span>
+            </div>
+            <div class="adm-badge">Tableau de bord</div>
+            <div class="adm-user">
+                <div class="adm-av">J</div>
+                <span class="adm-user-name">Jason Kundu</span>
+                <a class="adm-out" href="index.html">← Site</a>
+            </div>
+        </div>
+
+        <!-- ═══ LAYOUT ═══ -->
+        <div class="adm-layout">
+            <!-- ── SIDEBAR (desktop only) ── -->
+            <div class="adm-sb">
+                <div class="sb-sec">
+                    <div class="sb-lbl">Principal</div>
+                    <div
+                        class="sb-item active"
+                        onclick="showPanel('dashboard', this)"
+                    >
+                        <span class="sb-ic">📊</span>Tableau de bord
+                    </div>
+                    <div class="sb-item" onclick="showPanel('alertes', this)">
+                        <span class="sb-ic">🔔</span>Alertes et annonces
+                    </div>
+                    <div
+                        class="sb-item"
+                        onclick="showPanel('publications', this)"
+                    >
+                        <span class="sb-ic">📰</span>Publications
+                    </div>
+                    <div
+                        class="sb-item"
+                        onclick="showPanel('admissions', this)"
+                    >
+                        <span class="sb-ic">📝</span>Demandes d'admission
+                    </div>
+                    <div
+                        class="sb-item"
+                        onclick="showPanel('evenements', this)"
+                    >
+                        <span class="sb-ic">📅</span>Événements
+                    </div>
+                </div>
+                <div class="sb-sec">
+                    <div class="sb-lbl">Contenu</div>
+                    <div class="sb-item" onclick="showPanel('galerie', this)">
+                        <span class="sb-ic">📷</span>Galerie photo
+                    </div>
+                    <div class="sb-item">
+                        <span class="sb-ic">💬</span>Témoignages
+                    </div>
+                    <div class="sb-item">
+                        <span class="sb-ic">📄</span>Documents
+                    </div>
+                </div>
+                <div class="sb-sec">
+                    <div class="sb-lbl">Système</div>
+                    <div class="sb-item">
+                        <span class="sb-ic">⚙️</span>Paramètres
+                    </div>
+                    <div class="sb-item">
+                        <span class="sb-ic">👥</span>Utilisateurs
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── MAIN CONTENT ── -->
+            <div class="adm-main">
+                <!-- ════ PANEL: DASHBOARD ════ -->
+                <div class="adm-panel active" id="panel-dashboard">
+                    <div class="adm-greet">
+                        <h2>Bonjour, Jason 👋</h2>
+                        <p id="greetDate">Tableau de bord · Chargement...</p>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="sc">
+                            <div class="sc-ic">👦</div>
+                            <div class="sc-num">349</div>
+                            <div class="sc-delta">↑ +12 depuis sept.</div>
+                            <div class="sc-lbl">Élèves inscrits</div>
+                        </div>
+                        <div class="sc">
+                            <div class="sc-ic">📝</div>
+                            <div class="sc-num">14</div>
+                            <div class="sc-delta">↑ +3 cette semaine</div>
+                            <div class="sc-lbl">Demandes</div>
+                        </div>
+                        <div class="sc">
+                            <div class="sc-ic">🔔</div>
+                            <div class="sc-num">1</div>
+                            <div class="sc-delta">Alerte active</div>
+                            <div class="sc-lbl">Alertes</div>
+                        </div>
+                        <div class="sc">
+                            <div class="sc-ic">📅</div>
+                            <div class="sc-num">2</div>
+                            <div class="sc-delta">Prochain : 14 mars</div>
+                            <div class="sc-lbl">Événements</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick actions (mobile-friendly large buttons) -->
+                    <div class="ac">
+                        <div class="act">Actions rapides</div>
+                        <div
+                            style="
+                                display: grid;
+                                grid-template-columns: 1fr 1fr;
+                                gap: 10px;
+                            "
+                        >
+                            <button
+                                class="quick-action-btn"
+                                onclick="showPanel('alertes')"
+                            >
+                                <span class="qa-icon">🔔</span>
+                                <span class="qa-label">Nouvelle alerte</span>
+                            </button>
+                            <button
+                                class="quick-action-btn"
+                                onclick="showPanel('publications')"
+                            >
+                                <span class="qa-icon">📰</span>
+                                <span class="qa-label">Créer un post</span>
+                            </button>
+                            <button
+                                class="quick-action-btn"
+                                onclick="showPanel('admissions')"
+                            >
+                                <span class="qa-icon">📝</span>
+                                <span class="qa-label">Admissions</span>
+                            </button>
+                            <button
+                                class="quick-action-btn"
+                                onclick="showPanel('galerie')"
+                            >
+                                <span class="qa-icon">📷</span>
+                                <span class="qa-label">Galerie</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent activity -->
+                    <div class="ac">
+                        <div class="act">Activité récente</div>
+                        <div class="ri-item">
+                            <div class="ri-ic ri-r">🔔</div>
+                            <div>
+                                <div class="ri-tit">Alerte publiée</div>
+                                <div class="ri-sub">Portes ouvertes 2026</div>
+                            </div>
+                            <div class="ri-time">Il y a 3h</div>
+                        </div>
+                        <div class="ri-item">
+                            <div class="ri-ic ri-g">✅</div>
+                            <div>
+                                <div class="ri-tit">Demande acceptée</div>
+                                <div class="ri-sub">Sofia Chen · 1re année</div>
+                            </div>
+                            <div class="ri-time">Hier</div>
+                        </div>
+                        <div class="ri-item">
+                            <div class="ri-ic ri-b">📅</div>
+                            <div>
+                                <div class="ri-tit">Événement ajouté</div>
+                                <div class="ri-sub">Portes ouvertes 2026</div>
+                            </div>
+                            <div class="ri-time">Il y a 2j</div>
+                        </div>
+                        <div class="ri-item">
+                            <div class="ri-ic ri-g">📰</div>
+                            <div>
+                                <div class="ri-tit">Publication créée</div>
+                                <div class="ri-sub">
+                                    Championnat de basketball
+                                </div>
+                            </div>
+                            <div class="ri-time">Il y a 3j</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════ PANEL: ALERTES ════ -->
+                <div class="adm-panel" id="panel-alertes">
+                    <div class="adm-greet">
+                        <h2>🔔 Alertes</h2>
+                        <p>Publiez une alerte visible sur le site</p>
+                    </div>
+
+                    <div class="ac">
+                        <div class="act">
+                            Publier une alerte
+                            <span onclick="void 0">Historique</span>
+                        </div>
+                        <div
+                            style="
+                                font-size: 13px;
+                                font-weight: 600;
+                                color: #4a4a4a;
+                                margin-bottom: 10px;
+                            "
+                        >
+                            Type d'alerte
+                        </div>
+                        <div class="al-type-row">
+                            <button class="alt-btn sel" onclick="selType(this)">
+                                🚨 Urgence
+                            </button>
+                            <button class="alt-btn" onclick="selType(this)">
+                                🌨️ Fermeture
+                            </button>
+                            <button class="alt-btn" onclick="selType(this)">
+                                📢 Annonce
+                            </button>
+                            <button class="alt-btn" onclick="selType(this)">
+                                📅 Rappel
+                            </button>
+                        </div>
+                        <div
+                            style="
+                                font-size: 13px;
+                                font-weight: 600;
+                                color: #4a4a4a;
+                                margin-bottom: 8px;
+                            "
+                        >
+                            Message
+                        </div>
+                        <textarea
+                            class="a-inp"
+                            id="alertMsg"
+                            rows="4"
+                            placeholder="Ex : L'école sera fermée demain en raison des conditions météo."
+                        >
+Portes ouvertes — 14 mars 2026. Inscriptions requises. Places limitées.</textarea
+                        >
+                        <button class="a-pub" onclick="pubAlert()">
+                            Publier l'alerte sur le site →
+                        </button>
+                        <div class="pub-confirm" id="alertConf">
+                            ✅ Alerte publiée! Visible sur le site
+                            immédiatement.
+                        </div>
+                    </div>
+
+                    <!-- Alert history -->
+                    <div class="ac">
+                        <div class="act">
+                            Alertes récentes <span>Tout voir</span>
+                        </div>
+                        <div class="ri-item">
+                            <div class="ri-ic ri-r">🔔</div>
+                            <div style="flex: 1">
+                                <div class="ri-tit">Portes ouvertes 2026</div>
+                                <div class="ri-sub">
+                                    📅 Rappel · Publié il y a 3h
+                                </div>
+                            </div>
+                            <span
+                                style="
+                                    font-size: 11px;
+                                    font-weight: 600;
+                                    padding: 3px 9px;
+                                    border-radius: 99px;
+                                    background: #f0fdf4;
+                                    color: #166534;
+                                    flex-shrink: 0;
+                                "
+                                >Active</span
+                            >
+                        </div>
+                        <div class="ri-item">
+                            <div class="ri-ic" style="background: #f1f5f9">
+                                ⛄
+                            </div>
+                            <div style="flex: 1">
+                                <div class="ri-tit">Fermeture pour tempête</div>
+                                <div class="ri-sub">
+                                    🌨️ Fermeture · 12 jan 2026
+                                </div>
+                            </div>
+                            <span
+                                style="
+                                    font-size: 11px;
+                                    font-weight: 600;
+                                    padding: 3px 9px;
+                                    border-radius: 99px;
+                                    background: #f1f5f9;
+                                    color: #888;
+                                    flex-shrink: 0;
+                                "
+                                >Expirée</span
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════ PANEL: PUBLICATIONS ════ -->
+                <div class="adm-panel" id="panel-publications">
+                    <div class="adm-greet">
+                        <h2>📰 Publications</h2>
+                        <p>Créez et partagez des nouvelles</p>
+                    </div>
+
+                    <div class="ac">
+                        <div class="act">Nouvelle publication</div>
+                        <div class="post-form">
+                            <div>
+                                <div
+                                    style="
+                                        font-size: 13px;
+                                        font-weight: 600;
+                                        color: #4a4a4a;
+                                        margin-bottom: 8px;
+                                    "
+                                >
+                                    Titre
+                                </div>
+                                <input
+                                    type="text"
+                                    class="a-inp"
+                                    id="postTitle"
+                                    placeholder="Ex : Journée sportive — nos élèves brillent!"
+                                    style="margin-bottom: 0"
+                                />
+                            </div>
+                            <div>
+                                <div
+                                    style="
+                                        font-size: 13px;
+                                        font-weight: 600;
+                                        color: #4a4a4a;
+                                        margin-bottom: 8px;
+                                    "
+                                >
+                                    Photo ou vidéo
+                                </div>
+                                <div
+                                    class="post-media-upload"
+                                    id="uploadZone"
+                                    onclick="
+                                        document
+                                            .getElementById('postFileInput')
+                                            .click()
+                                    "
+                                >
+                                    <div class="upload-icon">📷</div>
+                                    <span
+                                        >Appuyez pour ajouter une image ou
+                                        vidéo</span
+                                    >
+                                    <span style="font-size: 11px; opacity: 0.55"
+                                        >JPG, PNG, MP4 — max 10 Mo</span
+                                    >
+                                </div>
+                                <input
+                                    type="file"
+                                    id="postFileInput"
+                                    accept="image/*,video/*"
+                                    style="display: none"
+                                    onchange="previewMedia(this)"
+                                />
+                                <div
+                                    id="mediaPreviewWrap"
+                                    style="
+                                        display: none;
+                                        margin-top: 10px;
+                                        border-radius: 12px;
+                                        overflow: hidden;
+                                        border: 1.5px solid #e4e4e4;
+                                    "
+                                >
+                                    <img
+                                        id="mediaPreviewImg"
+                                        src=""
+                                        alt=""
+                                        style="
+                                            width: 100%;
+                                            max-height: 220px;
+                                            object-fit: cover;
+                                            display: none;
+                                        "
+                                    />
+                                    <video
+                                        id="mediaPreviewVid"
+                                        src=""
+                                        controls
+                                        style="
+                                            width: 100%;
+                                            max-height: 220px;
+                                            display: none;
+                                        "
+                                    ></video>
+                                    <div
+                                        style="
+                                            padding: 8px 12px;
+                                            display: flex;
+                                            justify-content: flex-end;
+                                        "
+                                    >
+                                        <button
+                                            onclick="clearMedia()"
+                                            style="
+                                                font-size: 13px;
+                                                color: #c1121f;
+                                                cursor: pointer;
+                                                background: none;
+                                                border: none;
+                                                font-family: inherit;
+                                                font-weight: 600;
+                                                min-height: 36px;
+                                                padding: 0 8px;
+                                            "
+                                        >
+                                            ✕ Supprimer
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div
+                                    style="
+                                        font-size: 13px;
+                                        font-weight: 600;
+                                        color: #4a4a4a;
+                                        margin-bottom: 8px;
+                                    "
+                                >
+                                    Description
+                                </div>
+                                <textarea
+                                    class="a-inp"
+                                    id="postDesc"
+                                    rows="4"
+                                    placeholder="Décrivez l'événement en quelques phrases..."
+                                ></textarea>
+                            </div>
+                            <button class="a-pub" onclick="openPostModal()">
+                                Choisir les plateformes et publier →
+                            </button>
+                            <div class="pub-confirm" id="postConf">
+                                ✅ Publication créée et partagée!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent posts -->
+                    <div class="ac">
+                        <div class="act">
+                            Publications récentes <span>Voir tout</span>
+                        </div>
+                        <div
+                            style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                            "
+                            id="postsFeed"
+                        >
+                            <div
+                                style="
+                                    display: flex;
+                                    gap: 12px;
+                                    align-items: center;
+                                    padding: 10px 0;
+                                    border-bottom: 1px solid #e4e4e4;
+                                "
+                            >
+                                <div
+                                    style="
+                                        width: 44px;
+                                        height: 44px;
+                                        border-radius: 10px;
+                                        background: #fce7f3;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        font-size: 22px;
+                                        flex-shrink: 0;
+                                    "
+                                >
+                                    🏀
+                                </div>
+                                <div style="flex: 1; min-width: 0">
+                                    <div
+                                        style="
+                                            font-size: 13px;
+                                            font-weight: 600;
+                                            color: #1e1e1e;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;
+                                            white-space: nowrap;
+                                        "
+                                    >
+                                        Championnat de basketball!
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 11px;
+                                            color: #888;
+                                            margin-top: 2px;
+                                        "
+                                    >
+                                        18 mar ·
+                                        <span style="color: #1877f2">f</span>
+                                        <span style="color: #cc2366">●</span>
+                                        <span style="color: #0a66c2">in</span>
+                                    </div>
+                                </div>
+                                <span
+                                    style="
+                                        font-size: 11px;
+                                        font-weight: 600;
+                                        padding: 3px 9px;
+                                        border-radius: 99px;
+                                        background: #f0fdf4;
+                                        color: #166534;
+                                        flex-shrink: 0;
+                                    "
+                                    >Publié</span
+                                >
+                            </div>
+                            <div
+                                style="
+                                    display: flex;
+                                    gap: 12px;
+                                    align-items: center;
+                                    padding: 10px 0;
+                                    border-bottom: 1px solid #e4e4e4;
+                                "
+                            >
+                                <div
+                                    style="
+                                        width: 44px;
+                                        height: 44px;
+                                        border-radius: 10px;
+                                        background: #e0f2fe;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        font-size: 22px;
+                                        flex-shrink: 0;
+                                    "
+                                >
+                                    💻
+                                </div>
+                                <div style="flex: 1; min-width: 0">
+                                    <div
+                                        style="
+                                            font-size: 13px;
+                                            font-weight: 600;
+                                            color: #1e1e1e;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;
+                                            white-space: nowrap;
+                                        "
+                                    >
+                                        Atelier Codeurs en Herbe!
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 11px;
+                                            color: #888;
+                                            margin-top: 2px;
+                                        "
+                                    >
+                                        12 mar ·
+                                        <span style="color: #1877f2">f</span>
+                                        <span style="color: #cc2366">●</span>
+                                    </div>
+                                </div>
+                                <span
+                                    style="
+                                        font-size: 11px;
+                                        font-weight: 600;
+                                        padding: 3px 9px;
+                                        border-radius: 99px;
+                                        background: #f0fdf4;
+                                        color: #166534;
+                                        flex-shrink: 0;
+                                    "
+                                    >Publié</span
+                                >
+                            </div>
+                            <div
+                                style="
+                                    display: flex;
+                                    gap: 12px;
+                                    align-items: center;
+                                    padding: 10px 0;
+                                "
+                            >
+                                <div
+                                    style="
+                                        width: 44px;
+                                        height: 44px;
+                                        border-radius: 10px;
+                                        background: #fef3c7;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        font-size: 22px;
+                                        flex-shrink: 0;
+                                    "
+                                >
+                                    🌷
+                                </div>
+                                <div style="flex: 1; min-width: 0">
+                                    <div
+                                        style="
+                                            font-size: 13px;
+                                            font-weight: 600;
+                                            color: #1e1e1e;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;
+                                            white-space: nowrap;
+                                        "
+                                    >
+                                        Portes ouvertes 2026!
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 11px;
+                                            color: #888;
+                                            margin-top: 2px;
+                                        "
+                                    >
+                                        5 mar ·
+                                        <span style="color: #1877f2">f</span>
+                                    </div>
+                                </div>
+                                <span
+                                    style="
+                                        font-size: 11px;
+                                        font-weight: 600;
+                                        padding: 3px 9px;
+                                        border-radius: 99px;
+                                        background: #f0fdf4;
+                                        color: #166534;
+                                        flex-shrink: 0;
+                                    "
+                                    >Publié</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════ PANEL: ADMISSIONS ════ -->
+                <div class="adm-panel" id="panel-admissions">
+                    <div class="adm-greet">
+                        <h2>📝 Admissions</h2>
+                        <p>Gérez les demandes d'inscription</p>
+                    </div>
+
+                    <!-- Filter chips -->
+                    <div
+                        style="
+                            display: flex;
+                            gap: 8px;
+                            flex-wrap: wrap;
+                            margin-bottom: 16px;
+                        "
+                    >
+                        <button class="alt-btn sel" onclick="selFilter(this)">
+                            Tout (14)
+                        </button>
+                        <button class="alt-btn" onclick="selFilter(this)">
+                            🔵 Nouveaux (3)
+                        </button>
+                        <button class="alt-btn" onclick="selFilter(this)">
+                            🟡 En révision (8)
+                        </button>
+                        <button class="alt-btn" onclick="selFilter(this)">
+                            🟢 Acceptés (3)
+                        </button>
+                    </div>
+
+                    <div class="ac">
+                        <div class="act">
+                            Demandes récentes <span>Voir tout</span>
+                        </div>
+                        <div class="insc-item">
+                            <div class="insc-av">LT</div>
+                            <div>
+                                <div class="insc-name">Léa Tremblay</div>
+                                <div class="insc-lvl">
+                                    Maternelle · Il y a 2h
+                                </div>
+                            </div>
+                            <span class="insc-st st-new">Nouveau</span>
+                        </div>
+                        <div class="insc-item">
+                            <div class="insc-av">MB</div>
+                            <div>
+                                <div class="insc-name">Mathieu Beaulieu</div>
+                                <div class="insc-lvl">3e année · Hier</div>
+                            </div>
+                            <span class="insc-st st-rev">En révision</span>
+                        </div>
+                        <div class="insc-item">
+                            <div class="insc-av">SC</div>
+                            <div>
+                                <div class="insc-name">Sofia Chen</div>
+                                <div class="insc-lvl">
+                                    1re année · Il y a 3j
+                                </div>
+                            </div>
+                            <span class="insc-st st-ok">Acceptée</span>
+                        </div>
+                        <div class="insc-item">
+                            <div class="insc-av">AP</div>
+                            <div>
+                                <div class="insc-name">Antoine Pelletier</div>
+                                <div class="insc-lvl">4e année · Il y a 4j</div>
+                            </div>
+                            <span class="insc-st st-rev">En révision</span>
+                        </div>
+                        <div class="insc-item">
+                            <div class="insc-av">MR</div>
+                            <div>
+                                <div class="insc-name">Maya Rodrigues</div>
+                                <div class="insc-lvl">2e année · Il y a 5j</div>
+                            </div>
+                            <span class="insc-st st-new">Nouveau</span>
+                        </div>
+                    </div>
+
+                    <button
+                        class="a-pub"
+                        style="margin-top: 0"
+                        onclick="void 0"
+                    >
+                        Voir toutes les demandes →
+                    </button>
+                </div>
+
+                <!-- ════ PANEL: ÉVÉNEMENTS ════ -->
+                <div class="adm-panel" id="panel-evenements">
+                    <div class="adm-greet">
+                        <h2>📅 Événements</h2>
+                        <p>Gérez l'agenda de l'école</p>
+                    </div>
+
+                    <div class="ac">
+                        <div class="act">Ajouter un événement</div>
+                        <div
+                            style="
+                                font-size: 13px;
+                                font-weight: 600;
+                                color: #4a4a4a;
+                                margin-bottom: 8px;
+                            "
+                        >
+                            Titre
+                        </div>
+                        <input
+                            type="text"
+                            class="a-inp"
+                            placeholder="Ex : Journée sportive de printemps"
+                        />
+                        <div
+                            style="
+                                display: grid;
+                                grid-template-columns: 1fr 1fr;
+                                gap: 10px;
+                            "
+                        >
+                            <div>
+                                <div
+                                    style="
+                                        font-size: 13px;
+                                        font-weight: 600;
+                                        color: #4a4a4a;
+                                        margin-bottom: 8px;
+                                    "
+                                >
+                                    Date
+                                </div>
+                                <input
+                                    type="date"
+                                    class="a-inp"
+                                    style="margin-bottom: 0"
+                                />
+                            </div>
+                            <div>
+                                <div
+                                    style="
+                                        font-size: 13px;
+                                        font-weight: 600;
+                                        color: #4a4a4a;
+                                        margin-bottom: 8px;
+                                    "
+                                >
+                                    Type
+                                </div>
+                                <select
+                                    class="a-inp"
+                                    style="margin-bottom: 0; cursor: pointer"
+                                >
+                                    <option>Activité</option>
+                                    <option>Congé scolaire</option>
+                                    <option>Bulletin</option>
+                                    <option>Portes ouvertes</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="height: 10px"></div>
+                        <textarea
+                            class="a-inp"
+                            rows="3"
+                            placeholder="Description optionnelle..."
+                        ></textarea>
+                        <button class="a-pub" onclick="void 0">
+                            Ajouter à l'agenda →
+                        </button>
+                    </div>
+
+                    <div class="ac">
+                        <div class="act">Prochains événements</div>
+                        <div class="ri-item">
+                            <div class="ri-ic ri-b">📅</div>
+                            <div>
+                                <div class="ri-tit">Portes ouvertes 2026</div>
+                                <div class="ri-sub">
+                                    14 mars 2026 · Admission
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ri-item">
+                            <div class="ri-ic ri-g">⚽</div>
+                            <div>
+                                <div class="ri-tit">Journée sportive</div>
+                                <div class="ri-sub">28 mai 2026 · Activité</div>
+                            </div>
+                        </div>
+                        <div class="ri-item">
+                            <div class="ri-ic ri-r">🎓</div>
+                            <div>
+                                <div class="ri-tit">Fête de fin d'année</div>
+                                <div class="ri-sub">
+                                    20 juin 2026 · Célébration
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════ PANEL: GALERIE ════ -->
+                <div class="adm-panel" id="panel-galerie">
+                    <div class="adm-greet">
+                        <h2>📷 Galerie</h2>
+                        <p>Gérez les photos de l'école</p>
+                    </div>
+
+                    <div class="ac">
+                        <div class="act">Ajouter des photos</div>
+                        <div class="post-media-upload" onclick="void 0">
+                            <div class="upload-icon">📷</div>
+                            <span>Appuyez pour choisir des photos</span>
+                            <span style="font-size: 11px; opacity: 0.55"
+                                >JPG, PNG — plusieurs photos en une fois</span
+                            >
+                        </div>
+                        <div style="height: 12px"></div>
+                        <div
+                            style="
+                                font-size: 13px;
+                                font-weight: 600;
+                                color: #4a4a4a;
+                                margin-bottom: 8px;
+                            "
+                        >
+                            Catégorie
+                        </div>
+                        <select class="a-inp" style="cursor: pointer">
+                            <option>Vie scolaire</option>
+                            <option>Parascolaire</option>
+                            <option>Sorties</option>
+                            <option>Fêtes</option>
+                            <option>Codeurs en Herbe</option>
+                        </select>
+                        <button class="a-pub" onclick="void 0">
+                            Ajouter à la galerie →
+                        </button>
+                    </div>
+
+                    <div class="ac">
+                        <div class="act">
+                            Photos récentes <span>Voir tout</span>
+                        </div>
+                        <div
+                            style="
+                                display: grid;
+                                grid-template-columns: repeat(3, 1fr);
+                                gap: 8px;
+                            "
+                        >
+                            <div
+                                style="
+                                    aspect-ratio: 1;
+                                    border-radius: 10px;
+                                    background: #fce7f3;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 24px;
+                                "
+                            >
+                                🏀
+                            </div>
+                            <div
+                                style="
+                                    aspect-ratio: 1;
+                                    border-radius: 10px;
+                                    background: #e0f2fe;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 24px;
+                                "
+                            >
+                                💻
+                            </div>
+                            <div
+                                style="
+                                    aspect-ratio: 1;
+                                    border-radius: 10px;
+                                    background: #fef3c7;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 24px;
+                                "
+                            >
+                                🎵
+                            </div>
+                            <div
+                                style="
+                                    aspect-ratio: 1;
+                                    border-radius: 10px;
+                                    background: #dcfce7;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 24px;
+                                "
+                            >
+                                ⚽
+                            </div>
+                            <div
+                                style="
+                                    aspect-ratio: 1;
+                                    border-radius: 10px;
+                                    background: #f3e8ff;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 24px;
+                                "
+                            >
+                                🎭
+                            </div>
+                            <div
+                                style="
+                                    aspect-ratio: 1;
+                                    border-radius: 10px;
+                                    background: #fef9c3;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 24px;
+                                "
+                            >
+                                🌱
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /adm-main -->
+        </div>
+        <!-- /adm-layout -->
+
+        <!-- ═══ BOTTOM TAB BAR (mobile) ═══ -->
+        <div class="adm-tab-bar">
+            <div class="adm-tabs">
+                <button
+                    class="adm-tab active"
+                    id="tab-dashboard"
+                    onclick="showPanel('dashboard', null, 'tab-dashboard')"
+                >
+                    <span class="adm-tab-icon">📊</span>
+                    <span class="adm-tab-label">Dashboard</span>
+                </button>
+                <button
+                    class="adm-tab"
+                    id="tab-alertes"
+                    onclick="showPanel('alertes', null, 'tab-alertes')"
+                >
+                    <span class="adm-tab-icon">🔔</span>
+                    <span class="adm-tab-label">Alertes</span>
+                    <span class="adm-tab-badge">1</span>
+                </button>
+                <button
+                    class="adm-tab"
+                    id="tab-publications"
+                    onclick="
+                        showPanel('publications', null, 'tab-publications')
+                    "
+                >
+                    <span class="adm-tab-icon">📰</span>
+                    <span class="adm-tab-label">Posts</span>
+                </button>
+                <button
+                    class="adm-tab"
+                    id="tab-admissions"
+                    onclick="showPanel('admissions', null, 'tab-admissions')"
+                >
+                    <span class="adm-tab-icon">📝</span>
+                    <span class="adm-tab-label">Admissions</span>
+                    <span class="adm-tab-badge">3</span>
+                </button>
+                <button
+                    class="adm-tab"
+                    id="tab-evenements"
+                    onclick="showPanel('evenements', null, 'tab-evenements')"
+                >
+                    <span class="adm-tab-icon">📅</span>
+                    <span class="adm-tab-label">Agenda</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ═══ SOCIAL MODAL (bottom sheet on mobile) ═══ -->
+        <div class="modal-overlay hidden" id="postModal">
+            <div class="modal-card">
+                <div class="modal-title">Aussi publier sur :</div>
+                <div class="modal-sub">
+                    Choisissez les plateformes. La publication automatique sera
+                    active en Phase 2.
+                </div>
+                <div class="modal-platforms">
+                    <div
+                        class="modal-platform selected"
+                        onclick="togglePlatform(this)"
+                    >
+                        <div class="modal-platform-icon mp-fb">f</div>
+                        <div>
+                            <div class="modal-platform-name">Facebook</div>
+                            <div class="modal-platform-status">
+                                Connecté · EcoleCharlesPerraultPierrefonds
+                            </div>
+                        </div>
+                        <div class="modal-check">✓</div>
+                    </div>
+                    <div
+                        class="modal-platform selected"
+                        onclick="togglePlatform(this)"
+                    >
+                        <div class="modal-platform-icon mp-ig">●</div>
+                        <div>
+                            <div class="modal-platform-name">Instagram</div>
+                            <div class="modal-platform-status">
+                                Connecté · @ecolecharlesperrault
+                            </div>
+                        </div>
+                        <div class="modal-check">✓</div>
+                    </div>
+                    <div class="modal-platform" onclick="togglePlatform(this)">
+                        <div class="modal-platform-icon mp-li">in</div>
+                        <div>
+                            <div class="modal-platform-name">LinkedIn</div>
+                            <div class="modal-platform-status">
+                                Connecté · ECPP 1989
+                            </div>
+                        </div>
+                        <div class="modal-check">✓</div>
+                    </div>
+                </div>
+                <div class="modal-note">
+                    🔒 Publication automatique disponible en Phase 2. Les
+                    plateformes cochées seront notées dans votre liste.
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-cancel" onclick="closePostModal()">
+                        Annuler
+                    </button>
+                    <button class="modal-publish" onclick="publishPost()">
+                        Publier →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            /* Quick action buttons */
+            .quick-action-btn {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                padding: 16px 8px;
+                border-radius: 14px;
+                border: 1.5px solid #e4e4e4;
+                background: #f6f5f3;
+                cursor: pointer;
+                transition: all 0.18s;
+                font-family: "Outfit", sans-serif;
+                min-height: 76px;
+            }
+            .quick-action-btn:hover {
+                border-color: #c1121f;
+                background: #fdeced;
+            }
+            .quick-action-btn:active {
+                transform: scale(0.97);
+            }
+            .qa-icon {
+                font-size: 26px;
+            }
+            .qa-label {
+                font-size: 12px;
+                font-weight: 600;
+                color: #4a4a4a;
+                text-align: center;
+            }
+            .quick-action-btn:hover .qa-label {
+                color: #c1121f;
+            }
+        </style>
+
+        <script>
+            /* ══ Date greeting ══ */
+            document.addEventListener("DOMContentLoaded", () => {
+                const days = [
+                    "Dimanche",
+                    "Lundi",
+                    "Mardi",
+                    "Mercredi",
+                    "Jeudi",
+                    "Vendredi",
+                    "Samedi",
+                ];
+                const months = [
+                    "janvier",
+                    "février",
+                    "mars",
+                    "avril",
+                    "mai",
+                    "juin",
+                    "juillet",
+                    "août",
+                    "septembre",
+                    "octobre",
+                    "novembre",
+                    "décembre",
+                ];
+                const now = new Date();
+                document.getElementById("greetDate").textContent =
+                    `Tableau de bord · ${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+            });
+
+            /* ══ Panel navigation ══ */
+            function showPanel(id, sidebarEl, tabId) {
+                /* hide all panels */
+                document
+                    .querySelectorAll(".adm-panel")
+                    .forEach((p) => p.classList.remove("active"));
+                document.getElementById("panel-" + id).classList.add("active");
+
+                /* sidebar active state */
+                if (sidebarEl) {
+                    document
+                        .querySelectorAll(".sb-item")
+                        .forEach((i) => i.classList.remove("active"));
+                    sidebarEl.classList.add("active");
+                }
+
+                /* tab bar active state */
+                document
+                    .querySelectorAll(".adm-tab")
+                    .forEach((t) => t.classList.remove("active"));
+                const activeTab = tabId
+                    ? document.getElementById(tabId)
+                    : document.getElementById("tab-" + id);
+                if (activeTab) activeTab.classList.add("active");
+
+                /* scroll to top of main */
+                const main = document.querySelector(".adm-main");
+                if (main) main.scrollTop = 0;
+            }
+
+            /* ══ Alert type selection ══ */
+            function selType(btn) {
+                document
+                    .querySelectorAll(".al-type-row .alt-btn")
+                    .forEach((b) => b.classList.remove("sel"));
+                btn.classList.add("sel");
+            }
+
+            /* ══ Admission filter ══ */
+            function selFilter(btn) {
+                btn.closest("div")
+                    .querySelectorAll(".alt-btn")
+                    .forEach((b) => b.classList.remove("sel"));
+                btn.classList.add("sel");
+            }
+
+            /* ══ Publish alert ══ */
+            function pubAlert() {
+                const c = document.getElementById("alertConf");
+                c.style.display = "block";
+                setTimeout(() => {
+                    c.style.display = "none";
+                }, 3500);
+            }
+
+            /* ══ Media preview ══ */
+            function previewMedia(input) {
+                const file = input.files[0];
+                if (!file) return;
+                const wrap = document.getElementById("mediaPreviewWrap");
+                const img = document.getElementById("mediaPreviewImg");
+                const vid = document.getElementById("mediaPreviewVid");
+                const url = URL.createObjectURL(file);
+                wrap.style.display = "block";
+                document.getElementById("uploadZone").style.display = "none";
+                if (file.type.startsWith("video/")) {
+                    vid.src = url;
+                    vid.style.display = "block";
+                    img.style.display = "none";
+                } else {
+                    img.src = url;
+                    img.style.display = "block";
+                    vid.style.display = "none";
+                }
+            }
+            function clearMedia() {
+                document.getElementById("mediaPreviewWrap").style.display =
+                    "none";
+                document.getElementById("uploadZone").style.display = "flex";
+                document.getElementById("postFileInput").value = "";
+                document.getElementById("mediaPreviewImg").src = "";
+                document.getElementById("mediaPreviewVid").src = "";
+            }
+
+            /* ══ Post modal ══ */
+            function openPostModal() {
+                const title = document.getElementById("postTitle").value.trim();
+                if (!title) {
+                    const el = document.getElementById("postTitle");
+                    el.focus();
+                    el.style.borderColor = "#C1121F";
+                    el.scrollIntoView({ behavior: "smooth", block: "center" });
+                    setTimeout(() => {
+                        el.style.borderColor = "";
+                    }, 2200);
+                    return;
+                }
+                document.getElementById("postModal").classList.remove("hidden");
+            }
+            function closePostModal() {
+                document.getElementById("postModal").classList.add("hidden");
+            }
+            function togglePlatform(el) {
+                el.classList.toggle("selected");
+            }
+            function publishPost() {
+                closePostModal();
+                const title =
+                    document.getElementById("postTitle").value.trim() ||
+                    "Nouvelle publication";
+                const selected = [
+                    ...document.querySelectorAll(".modal-platform.selected"),
+                ].map(
+                    (p) => p.querySelector(".modal-platform-name").textContent,
+                );
+                const badges = {
+                    Facebook: '<span style="color:#1877F2">f</span>',
+                    Instagram: '<span style="color:#cc2366">●</span>',
+                    LinkedIn: '<span style="color:#0A66C2">in</span>',
+                };
+                const badgeStr = selected.map((n) => badges[n] || "").join(" ");
+                const emojis = ["🌟", "📸", "🎉", "🏫", "❤️", "🎨", "⚽"];
+                const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                const today = new Date().toLocaleDateString("fr-CA", {
+                    day: "numeric",
+                    month: "short",
+                });
+                const item = document.createElement("div");
+                item.style.cssText =
+                    "display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #E4E4E4";
+                item.innerHTML = `
+    <div style="width:44px;height:44px;border-radius:10px;background:#FDECED;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${emoji}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:600;color:#1E1E1E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${title}</div>
+      <div style="font-size:11px;color:#888;margin-top:2px">${today} · ${badgeStr}</div>
+    </div>
+    <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:#fef9c3;color:#713f12;flex-shrink:0">En attente</span>`;
+                const feed = document.getElementById("postsFeed");
+                feed.insertBefore(item, feed.firstChild);
+                const c = document.getElementById("postConf");
+                c.style.display = "block";
+                setTimeout(() => {
+                    c.style.display = "none";
+                }, 3500);
+                document.getElementById("postTitle").value = "";
+                document.getElementById("postDesc").value = "";
+                clearMedia();
+            }
+            document
+                .getElementById("postModal")
+                .addEventListener("click", function (e) {
+                    if (e.target === this) closePostModal();
+                });
+        </script>
+    </body>
+</html>

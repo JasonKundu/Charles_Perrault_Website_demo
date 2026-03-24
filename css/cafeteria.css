@@ -1,0 +1,93 @@
+/* ═══════════════ CAFETERIA ═══════════════ */
+.cafe-live-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,.75); font-size: 14px;
+  cursor: pointer; margin-top: 22px;
+  transition: color .2s;
+}
+.cafe-live-badge:hover { color: #fff; }
+.cafe-live {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #4ade80; animation: pulse 1.4s infinite;
+}
+
+.meal-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 40px; }
+.mcard { background: #fff; border-radius: var(--r); overflow: hidden; box-shadow: var(--sh-sm); transition: all var(--tr); }
+.mcard:hover { transform: translateY(-4px); box-shadow: var(--sh-md); }
+.mimg {
+  height: 160px; display: flex; align-items: center;
+  justify-content: center; font-size: 44px;
+  position: relative;
+}
+.mimg::after {
+  content: attr(data-label);
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.4), transparent);
+  padding: 18px 14px 8px; font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: rgba(255,255,255,.7); font-family: 'Outfit', sans-serif;
+}
+.mbg1 { background: #fef3c7; }
+.mbg2 { background: #dcfce7; }
+.mbg3 { background: #fce7f3; }
+.mbody    { padding: 16px 18px; }
+.mtitle   { font-size: 15px; font-weight: 600; color: var(--char); }
+.mdesc    { font-size: 13px; color: var(--gm); margin-top: 4px; line-height: 1.5; }
+.mtag     { display: inline-block; margin-top: 9px; font-size: 11px; padding: 3px 10px; border-radius: 99px; background: var(--red-s); color: var(--red); font-weight: 600; }
+.mtag.gr  { background: #dcfce7; color: #166534; }
+
+/* How it works */
+.how-steps { display: flex; gap: 0; margin-top: 44px; position: relative; }
+.how-steps::before {
+  content: ''; position: absolute; top: 27px;
+  left: calc(12.5% + 8px); right: calc(12.5% + 8px);
+  height: 2px; background: var(--gl); z-index: 0;
+}
+.hstep { flex: 1; text-align: center; padding: 0 14px; position: relative; z-index: 1; }
+.hnum {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--red); color: #fff;
+  font-size: 20px; font-weight: 700; font-family: 'Playfair Display', serif;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px; box-shadow: 0 4px 14px rgba(193,18,31,.28);
+}
+.htitle { font-size: 15px; font-weight: 600; color: var(--char); margin-bottom: 5px; }
+.hdesc  { font-size: 13px; color: var(--gm); line-height: 1.55; }
+
+/* Traiteur card */
+.traiteur-card {
+  background: #fff; border-radius: var(--r);
+  padding: 36px; display: flex; gap: 32px;
+  align-items: center; box-shadow: var(--sh-sm);
+  border: 1.5px solid var(--gl); margin-top: 48px;
+}
+.tlogo {
+  width: 80px; height: 80px; border-radius: 16px;
+  background: var(--red-s); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 32px; flex-shrink: 0;
+}
+.tname { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--char); }
+.tdesc { font-size: 14px; color: var(--gm); margin-top: 6px; line-height: 1.65; max-width: 440px; }
+.tnote {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
+  background: #f0fdf4; border: 1px solid #86efac;
+  border-radius: var(--rxs); padding: 7px 13px;
+  font-size: 12px; color: #166534; font-weight: 500;
+}
+.nutrition-banner {
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  border: 1.5px solid #86efac; border-radius: var(--r);
+  padding: 28px 34px; margin-top: 28px;
+  display: flex; gap: 18px; align-items: center;
+}
+.nicon  { font-size: 34px; flex-shrink: 0; }
+.ntitle { font-size: 15px; font-weight: 600; color: #166534; margin-bottom: 3px; }
+.ndesc  { font-size: 13px; color: #15803d; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .meal-grid { grid-template-columns: 1fr 1fr; }
+  .how-steps { flex-direction: column; gap: 22px; }
+  .how-steps::before { display: none; }
+  .traiteur-card { flex-direction: column; }
+}

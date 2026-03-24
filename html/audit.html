@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit du Site Web — École Charles-Perrault · 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#C1121F; --red-d:#8B0D17; --red-l:#E8484F; --red-s:#FDECED;
+  --char:#1E1E1E; --gd:#4A4A4A; --gm:#777; --gl:#E4E4E4; --gbg:#F6F5F3; --warm:#FEFCFA;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--gbg);color:var(--char);font-size:16px;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{text-decoration:none;color:inherit}
+/* ── COVER ── */
+.cover{
+  background:var(--char);
+  min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:72px;position:relative;overflow:hidden;
+}
+.cover::before{
+  content:'ECP';position:absolute;right:-24px;top:-44px;
+  font-family:'Playfair Display',serif;font-size:380px;font-weight:700;
+  color:rgba(255,255,255,.025);line-height:1;pointer-events:none;
+}
+.cover-score{
+  position:absolute;top:72px;right:72px;text-align:right;
+  background:rgba(193,18,31,.12);border:1px solid rgba(193,18,31,.3);
+  border-radius:18px;padding:22px 28px;
+}
+.cover-score-num{font-family:'Playfair Display',serif;font-size:80px;font-weight:700;color:var(--red);line-height:1}
+.cover-score-denom{font-size:22px;color:rgba(255,255,255,.3);font-family:'Playfair Display',serif}
+.cover-score-lbl{font-size:12px;color:rgba(255,255,255,.3);letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.cover-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(193,18,31,.25);border:1px solid rgba(193,18,31,.45);
+  border-radius:99px;padding:7px 18px;
+  font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:#ffb3b3;margin-bottom:28px;
+}
+.cover-dot{width:6px;height:6px;border-radius:50%;background:#ff6b6b;animation:pulse 1.4s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.5}}
+.cover h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(40px,7vw,80px);font-weight:700;color:#fff;line-height:1.06;margin-bottom:20px;
+}
+.cover h1 em{font-style:italic;color:#e8848a}
+.cover-sub{font-size:17px;color:rgba(255,255,255,.52);max-width:580px;line-height:1.72;margin-bottom:52px}
+.cover-meta{
+  display:flex;gap:48px;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.1);padding-top:32px;
+}
+.cm-item label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.28);display:block;margin-bottom:4px}
+.cm-item span{font-size:15px;font-weight:500;color:rgba(255,255,255,.78)}
+/* ── PAGE WRAPPER ── */
+.pg{max-width:900px;margin:0 auto;padding:72px 52px}
+@media(max-width:700px){.pg{padding:44px 22px}}
+/* ── SECTION HEADER ── */
+.sec-hdr{display:flex;align-items:center;gap:18px;margin-bottom:36px;padding-bottom:18px;border-bottom:2.5px solid var(--gl)}
+.sec-num{font-family:'Playfair Display',serif;font-size:50px;font-weight:700;color:var(--red);line-height:1;flex-shrink:0}
+.sec-name{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--char)}
+.sec-sub{font-size:14px;color:var(--gm);margin-top:3px}
+/* ── ISSUE CARD ── */
+.issues{display:flex;flex-direction:column;gap:16px;margin-bottom:52px}
+.issue{background:#fff;border-radius:16px;border:1.5px solid var(--gl);overflow:hidden;transition:box-shadow .2s}
+.issue:hover{box-shadow:0 6px 28px rgba(0,0,0,.08)}
+.issue-hdr{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--gl)}
+.sev{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sev-c{background:#dc2626}.sev-h{background:#ea580c}.sev-m{background:#d97706}.sev-l{background:#16a34a}
+.tag{font-size:11px;font-weight:700;padding:3px 11px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em;flex-shrink:0}
+.tag-c{background:#fef2f2;color:#dc2626}.tag-h{background:#fff7ed;color:#ea580c}.tag-m{background:#fffbeb;color:#d97706}.tag-l{background:#f0fdf4;color:#16a34a}
+.issue-title{font-size:15px;font-weight:600;color:var(--char);flex:1}
+.issue-body{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.roast{font-size:13.5px;color:#713f12;background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:11px 15px;display:flex;gap:9px;line-height:1.55}
+.roast::before{content:'💀';flex-shrink:0;font-size:15px}
+.prob{font-size:14px;color:var(--gm);line-height:1.68}
+.fix{font-size:13.5px;color:#166534;background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:11px 15px;display:flex;gap:9px;line-height:1.55}
+.fix::before{content:'✓';font-weight:700;flex-shrink:0;color:#16a34a}
+/* ── SUMMARY TABLE ── */
+.stbl{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;border:1.5px solid var(--gl);margin-top:28px}
+.stbl th{background:var(--char);color:rgba(255,255,255,.55);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:13px 18px;text-align:left;font-weight:600}
+.stbl td{padding:13px 18px;border-bottom:1px solid var(--gl);font-size:14px;vertical-align:middle}
+.stbl tr:last-child td{border-bottom:none;font-weight:600;background:var(--gbg)}
+.stbl tr:hover td{background:var(--gbg)}
+.cn{text-align:center;font-weight:700;font-family:'Playfair Display',serif;font-size:18px}
+.cc{color:#dc2626}.ch{color:#ea580c}.cm{color:#d97706}.cl{color:#16a34a}
+/* ── SOLUTION GRID ── */
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+@media(max-width:640px){.sol-grid{grid-template-columns:1fr}}
+.sol-card{background:#fff;border-radius:14px;padding:24px;border:1.5px solid var(--gl);transition:all .2s}
+.sol-card:hover{border-color:var(--red);box-shadow:0 6px 20px rgba(193,18,31,.08);transform:translateY(-2px)}
+.sol-icon{font-size:30px;margin-bottom:12px}
+.sol-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--char);margin-bottom:7px}
+.sol-desc{font-size:13.5px;color:var(--gm);line-height:1.6}
+/* ── VERDICT ── */
+.verdict{
+  background:linear-gradient(135deg,var(--red-d) 0%,var(--red) 55%,var(--red-l) 100%);
+  border-radius:22px;padding:56px;text-align:center;
+  position:relative;overflow:hidden;margin-top:52px;
+}
+.verdict::before{
+  content:'ECP';position:absolute;right:-10px;bottom:-22px;
+  font-family:'Playfair Display',serif;font-size:180px;font-weight:700;
+  color:rgba(255,255,255,.05);line-height:1;pointer-events:none;
+}
+.verdict h2{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#fff;margin-bottom:14px}
+.verdict p{font-size:15px;color:rgba(255,255,255,.68);max-width:560px;margin:0 auto 10px;line-height:1.8}
+.verdict-signature{
+  margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);
+  font-size:14px;color:rgba(255,255,255,.5);
+}
+.verdict-signature strong{color:rgba(255,255,255,.88);display:block;font-size:16px;margin-bottom:3px;font-family:'Playfair Display',serif}
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--gl);margin:64px 0}
+.eyebrow-sm{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.eyebrow-sm::before{content:'';width:20px;height:2px;background:var(--red);border-radius:2px}
+/* ── PRINT ── */
+@media print{.cover{page-break-after:always;min-height:unset;padding:40px}.pg{padding:32px}.issue:hover{box-shadow:none}.sol-card:hover{transform:none;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="cover-score">
+    <div class="cover-score-num">2.1</div>
+    <div class="cover-score-denom">/ 10</div>
+    <div class="cover-score-lbl">Note globale</div>
+  </div>
+  <div class="cover-badge"><div class="cover-dot"></div>Audit UX · Design · Fonctionnalité</div>
+  <h1>Le site actuel<br>de l'ECP est<br><em>en retard.</em></h1>
+  <p class="cover-sub">Une analyse complète et sans filtre de l'expérience utilisateur du site ecolecharles-perrault.ca — et la feuille de route pour y remédier. Préparé en vue de la proposition de refonte 2026.</p>
+  <div class="cover-meta">
+    <div class="cm-item"><label>Préparé par</label><span>Jason Kundu · Valde Industries</span></div>
+    <div class="cm-item"><label>Date</label><span>Mars 2026</span></div>
+    <div class="cm-item"><label>Problèmes identifiés</label><span>24 problèmes</span></div>
+    <div class="cm-item"><label>Priorité</label><span>🔴 Immédiate</span></div>
+    <div class="cm-item"><label>Site analysé</label><span>ecolecharles-perrault.ca</span></div>
+  </div>
+</div>
+
+<!-- ══ SUMMARY ══ -->
+<div class="pg">
+  <div class="eyebrow-sm">Vue d'ensemble</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;margin-bottom:14px">Résumé exécutif</h2>
+  <p style="color:var(--gm);font-size:16px;line-height:1.8;max-width:680px;margin-bottom:10px">Le site de l'École Charles-Perrault souffre de problèmes fondamentaux qui nuisent à son image, à la confiance des parents et à sa capacité d'attirer de nouvelles familles. Dans un secteur aussi concurrentiel que celui des écoles privées de l'Ouest-de-l'Île, un site de cette qualité envoie le mauvais signal.</p>
+  <p style="color:var(--gm);font-size:16px;line-height:1.8;max-width:680px;margin-bottom:28px">La bonne nouvelle : <strong style="color:var(--char)">chaque problème identifié dans cet audit a une solution concrète déjà intégrée dans la proposition de refonte.</strong> La plupart sont résolus dès la Phase 1, sans surcoût.</p>
+
+  <table class="stbl">
+    <thead>
+      <tr><th>Section</th><th>Critiques</th><th>Importants</th><th>Modérés</th><th>Note / 10</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Navigation globale</strong></td><td class="cn cc">4</td><td class="cn ch">2</td><td class="cn cm">1</td><td class="cn cc">1.5</td></tr>
+      <tr><td><strong>Page d'accueil</strong></td><td class="cn cc">3</td><td class="cn ch">2</td><td class="cn cm">1</td><td class="cn cc">2</td></tr>
+      <tr><td><strong>Vie pédagogique</strong></td><td class="cn cc">2</td><td class="cn ch">3</td><td class="cn cm">2</td><td class="cn ch">3</td></tr>
+      <tr><td><strong>Vie étudiante</strong></td><td class="cn cc">2</td><td class="cn ch">3</td><td class="cn cm">1</td><td class="cn cc">2.5</td></tr>
+      <tr><td><strong>Services</strong></td><td class="cn cc">3</td><td class="cn ch">3</td><td class="cn cm">2</td><td class="cn cc">1.5</td></tr>
+      <tr><td><strong>Galerie &amp; Témoignages</strong></td><td class="cn cc">2</td><td class="cn ch">1</td><td class="cn cm">1</td><td class="cn cc">1</td></tr>
+      <tr><td><strong>Contact &amp; Dons</strong></td><td class="cn cl">0</td><td class="cn ch">2</td><td class="cn cm">3</td><td class="cn cm">5</td></tr>
+      <tr><td style="font-weight:700;font-size:15px">Note globale</td><td colspan="3" style="text-align:center;font-size:13px;color:var(--gm)">24 problèmes · 0 acceptables tels quels</td><td class="cn cc" style="font-size:24px;font-weight:700">2.1</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ 01 NAVIGATION ══ -->
+<div class="pg">
+  <div class="sec-hdr">
+    <div class="sec-num">01</div>
+    <div><div class="sec-name">Navigation globale</div><div class="sec-sub">Les bases qui devraient fonctionner — et qui ne fonctionnent pas</div></div>
+  </div>
+  <div class="issues">
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Les boutons de navigation ne mènent nulle part</div></div>
+      <div class="issue-body">
+        <div class="roast">Vous avez un menu de navigation. C'est bien. Sauf que cliquer dessus ne fait rien du tout. C'est comme avoir une porte sans poignée — ça ressemble à une porte, mais ça ne s'ouvre pas.</div>
+        <p class="prob">Les boutons principaux de la barre de navigation (L'École, Services, Vie étudiante…) ne sont pas cliquables. Seuls les sous-menus déroulants fonctionnent. Sur mobile, où les dropdowns n'existent pas, le site est pratiquement inutilisable.</p>
+        <div class="fix">Solution appliquée : chaque bouton pointe directement vers sa page principale. Sur mobile, un menu hamburger animé déploie tous les liens de façon intuitive.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Aucun onglet actif — impossible de savoir où l'on est</div></div>
+      <div class="issue-body">
+        <div class="roast">Imaginez vous réveiller dans une maison inconnue sans aucun panneau. Vous pouvez vous déplacer, mais vous ne savez jamais où vous êtes. Voilà ce que vivent les parents qui naviguent sur ce site.</div>
+        <p class="prob">Aucune mise en évidence visuelle de la page courante dans le menu. Pour des parents peu à l'aise avec le web, c'est désorientant — particulièrement quand les pages ont beaucoup de texte.</p>
+        <div class="fix">Solution appliquée : détection automatique de la page courante, l'onglet actif passe en rouge dans la nav et le bouton Admission reçoit un halo lumineux quand on est sur cette page.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Pas de favicon — petit détail, grand message</div></div>
+      <div class="issue-body">
+        <div class="roast">Une école privée fondée en 1989 qui n'a pas de favicon en 2026. L'onglet du navigateur affiche juste un carré vide générique. Pour une école qui vend l'excellence… c'est embarrassant.</div>
+        <p class="prob">Le favicon est le tout premier élément visuel qu'un visiteur voit dans son onglet. Son absence signale un manque d'attention aux détails.</p>
+        <div class="fix">Solution appliquée : favicon utilisant le vrai logo de l'école, injecté automatiquement sur toutes les pages via shared.js.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Toutes les pages ont le "scrolling title bug"</div></div>
+      <div class="issue-body">
+        <div class="roast">Le titre de la page se déplace avec le contenu lors du défilement. Ça donne l'impression que la page "charge mal". C'est la chose la plus simple à éviter — et pourtant elle est présente sur chaque page.</div>
+        <p class="prob">Le titre principal se retrouve intégré dans la zone scrollable au lieu d'être ancré dans un hero fixe. L'effet est amateur et donne une impression de développement incomplet.</p>
+        <div class="fix">Solution appliquée : architecture hero/contenu séparée sur chaque page. Titres fixes dans leur propre section colorée, contenu scrollable en dessous.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-h"></div><span class="tag tag-h">Important</span><div class="issue-title">Le calendrier scolaire est introuvable</div></div>
+      <div class="issue-body">
+        <div class="roast">Où est le calendrier scolaire??? Non, sérieusement. Les parents cherchent les dates de congés, les journées pédagogiques, les remises de bulletins. C'est la première chose qu'ils veulent. Elle est enterrée à 4 clics de profondeur.</div>
+        <p class="prob">Le calendrier scolaire est l'une des pages les plus consultées d'un site d'école primaire. Il devrait être accessible en 1 clic depuis n'importe où.</p>
+        <div class="fix">Solution appliquée : calendrier interactif complet avec navigation par mois, événements cliquables avec détails, code couleur par type, et accès direct depuis la page d'accueil.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-h"></div><span class="tag tag-h">Important</span><div class="issue-title">Aucun système de recherche</div></div>
+      <div class="issue-body">
+        <p class="prob">Le site contient des dizaines de pages et de documents. Sans moteur de recherche, un parent doit naviguer manuellement dans un menu à 5 niveaux pour trouver une information spécifique comme les horaires du service de garde.</p>
+        <div class="fix">Prévu en Phase 2 : barre de recherche globale dans la navigation avec résultats en temps réel. En Phase 1, la navigation restructurée réduit considérablement le besoin de chercher.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ 02 ACCUEIL ══ -->
+  <div class="sec-hdr" style="margin-top:56px">
+    <div class="sec-num">02</div>
+    <div><div class="sec-name">Page d'accueil</div><div class="sec-sub">La première impression — et elle est mauvaise</div></div>
+  </div>
+  <div class="issues">
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Images de carrousel illisibles et sans explication</div></div>
+      <div class="issue-body">
+        <div class="roast">Des miniatures 175×140px avec du texte posé dessus sans contraste. La majorité des photos n'ont aucune légende. C'est comme envoyer une carte postale sans message avec une photo floue.</div>
+        <p class="prob">Le carrousel principal utilise des images trop petites avec du texte illisible. La plupart sans explication — soit on met des légendes à toutes, soit à aucune. Le mélange actuel est pire que les deux options.</p>
+        <div class="fix">Solution appliquée : héro plein écran avec la vraie photo de l'école en haute résolution, overlay sombre pour la lisibilité du texte, statistiques clés en surimpression.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">La nouvelle aile est absente du site</div></div>
+      <div class="issue-body">
+        <div class="roast">L'école a une nouvelle aile — un investissement majeur qui montre que l'ECP évolue et investit dans ses élèves. Le site n'en parle nulle part. C'est comme rénover votre maison et ne pas en parler à vos invités.</div>
+        <p class="prob">La nouvelle aile est exactement le type de nouvelle qui convainc des parents hésitants. C'est un argument de vente direct et visible. Son absence sur le site est une occasion manquée majeure.</p>
+        <div class="fix">Solution appliquée : section dédiée sur la page d'accueil avec la vraie photo de la nouvelle aile, texte accrocheur "L'ECP grandit. Et ça se voit.", et lien vers l'historique.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Faux enseignants avec du Lorem Ipsum visible publiquement</div></div>
+      <div class="issue-body">
+        <div class="roast">"Stela Robson, Music Teacher" avec des paragraphes entiers en latin. Sur le site public d'une école privée francophone. En 2026. Pour une école qui vend la qualité et le professionnalisme. Bravo.</div>
+        <p class="prob">La section "Notre équipe" affiche des noms anglais fictifs et du texte Lorem Ipsum depuis la création du site. Cette erreur est visible de tous les parents qui visitent la page d'accueil.</p>
+        <div class="fix">Solution appliquée : section retirée et remplacée par de vraies cartes équipe avec structure prête, en attente des vraies photos fournies par l'école.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-h"></div><span class="tag tag-h">Important</span><div class="issue-title">Aucun fil d'actualités — le site est statique</div></div>
+      <div class="issue-body">
+        <div class="roast">"Personne ne va sur ce site sauf si on le leur dit." — constat brutal mais juste. Il n'y a aucune raison de revenir. Pas de nouvelles, pas d'activités, pas de vie. C'est un site-brochure figé en 2015.</div>
+        <p class="prob">Sans contenu dynamique, les parents n'ont aucune raison de revenir sur le site entre l'inscription et les problèmes. Le site rate toute occasion de maintenir un lien avec les familles.</p>
+        <div class="fix">Solution appliquée : carrousel de publications dynamiques sur l'accueil, géré depuis l'admin. Le directeur crée un post, choisit les plateformes (Facebook, Instagram, LinkedIn), publie en 30 secondes.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ 03 VIE PÉDAGOGIQUE ══ -->
+<div class="pg">
+  <div class="sec-hdr">
+    <div class="sec-num">03</div>
+    <div><div class="sec-name">Vie pédagogique</div><div class="sec-sub">Trop de texte, trop peu d'intuitivité</div></div>
+  </div>
+  <div class="issues">
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-h"></div><span class="tag tag-h">Important</span><div class="issue-title">Préscolaire : boutons d'accordéon non intuitifs</div></div>
+      <div class="issue-body">
+        <div class="roast">Pour ouvrir une section, il faut cliquer sur la petite flèche. Pas sur le titre. Pas sur le container. La toute petite flèche. Pour des parents qui ne sont pas développeurs web, c'est un vrai problème. Certains pensent que la page a planté.</div>
+        <p class="prob">Les zones cliquables des accordéons sont minuscules. Sur mobile, c'est quasi impossible à toucher avec le doigt. La page n'a pas d'images pour illustrer ce qui est décrit — si vous mentionnez le chant, montrez des enfants qui chantent.</p>
+        <div class="fix">Solution appliquée : sections avec zones cliquables complètes (titre + container entier), espacement généreux, et structure pour intégrer des images contextuelles par section.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-h"></div><span class="tag tag-h">Important</span><div class="issue-title">Primaire : tableau d'horaire inutilisable sur mobile</div></div>
+      <div class="issue-body">
+        <div class="roast">"Ok c'est quelle rangée? Je lis la mauvaise ligne encore. Attends, je dois scroller à droite ET en bas en même temps?" — pensée réelle d'un parent sur mobile. Un tableau à 7 colonnes sur téléphone, c'est un test d'endurance, pas une expérience utilisateur.</div>
+        <p class="prob">Un tableau d'horaire à 7 colonnes sur un écran de 390px est fondamentalement inutilisable. Les parents doivent zoomer et scroller dans deux directions simultanément.</p>
+        <div class="fix">Solution appliquée : horaires présentés en cartes par cycle avec navigation par onglets. Sur mobile, une carte = un cycle. Lisible en 3 secondes.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-m"></div><span class="tag tag-m">Modéré</span><div class="issue-title">Projet éducatif : mur de texte mal formaté</div></div>
+      <div class="issue-body">
+        <div class="roast">"Je n'ai pas envie de le lire." — ressenti exact après 3 secondes sur la page. Et franchement? C'est compréhensible. Un document important présenté comme un copier-coller de Word sans formatage.</div>
+        <p class="prob">Texte en gras mais police trop petite. Phrases coupées en milieu de ligne par des retours forcés. Aucune hiérarchie visuelle. Le projet éducatif est pourtant un document clé pour les familles en admission.</p>
+        <div class="fix">Solution appliquée : mise en page éditorial avec sections titrées, icônes par valeur, et texte condensé en points essentiels avec PDF téléchargeable pour le détail complet.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ 04 VIE ÉTUDIANTE ══ -->
+  <div class="sec-hdr" style="margin-top:56px">
+    <div class="sec-num">04</div>
+    <div><div class="sec-name">Vie étudiante</div><div class="sec-sub">Des pages qui vont de "incompréhensible" à "presque bien"</div></div>
+  </div>
+  <div class="issues">
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Protecteur national de l'élève : page qui semble ne pas avoir chargé</div></div>
+      <div class="issue-body">
+        <div class="roast">"Je n'ai aucune idée de ce que je regarde." Pas de détails, le titre est un lien vers lui-même, les petits liens sont invisibles, et la page redirige vers un formulaire sur un autre site en remplaçant complètement votre page. C'est comme remplacer votre porte par un trou dans le mur.</div>
+        <p class="prob">Page vide sans explication, liens minuscules non identifiés comme tels, intégration d'un formulaire externe qui "vole" la session du visiteur. Et stratégiquement, rendre cette page trop accessible encourage les plaintes non nécessaires.</p>
+        <div class="fix">Solution appliquée : page d'explication claire, lien externe vers le site officiel (sans intégration), contexte donné pour que les parents comprennent le processus avant de contacter cet organisme.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Plan de lutte contre l'intimidation : 1 lien, 0 explication</div></div>
+      <div class="issue-body">
+        <div class="roast">1 titre. 1 lien. C'est tout. Pour un sujet aussi sérieux que la lutte contre l'intimidation, c'est décevant. Non, c'est choquant. C'est le genre de page qui fait penser qu'on veut que personne ne la lise.</div>
+        <p class="prob">La page est composée uniquement d'un titre et d'un lien PDF. Aucun contexte, aucune explication de la démarche de l'école, aucun message d'accueil ou de soutien pour les familles concernées.</p>
+        <div class="fix">Solution appliquée : page complète avec présentation de l'engagement de l'école, démarche de signalement expliquée clairement, et PDF disponible en téléchargement dans un contexte rassurant.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-h"></div><span class="tag tag-h">Important</span><div class="issue-title">Club Enfants Entraide et Brigadiers : trop de texte, pas assez d'images</div></div>
+      <div class="issue-body">
+        <p class="prob">Ces pages sont "pas si mal" mais pourraient être beaucoup mieux. Tout est présenté en blocs de texte sans images, sans alternance visuelle. Les liens ne sont pas identifiés comme des boutons.</p>
+        <div class="fix">Solution appliquée : format message + image en alternance, vraie photo des brigadiers en uniforme sur la page correspondante, liens transformés en boutons cliquables.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ 05 SERVICES ══ -->
+<div class="pg">
+  <div class="sec-hdr">
+    <div class="sec-num">05</div>
+    <div><div class="sec-name">Services</div><div class="sec-sub">Des pages qui découragent au lieu d'engager</div></div>
+  </div>
+  <div class="issues">
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Cafétéria : ton détaché + lien vers la page anglaise du traiteur</div></div>
+      <div class="issue-body">
+        <div class="roast">Le message de la cafétéria se résume à : "On n'a rien à voir là-dedans, allez voir quelqu'un d'autre, bonne chance." Et le lien vers le traiteur redirige vers la version ANGLAISE de son site. Pour une école dont le français est la valeur fondamentale numéro un. C'est magnifiquement ironique.</div>
+        <p class="prob">Ton froid et désengagé. Lien vers la version anglaise du traiteur alors que l'ECP se positionne comme école de français international. Aucune photo des repas, aucune invitation, aucun enthousiasme.</p>
+        <div class="fix">Solution appliquée : page cafétéria complète avec 3 plats présentés en cartes, lien FR corrigé, processus de commande en 4 étapes, badge "site 100% en français", et suggestion de rejoindre l'équipe cuisine.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Service de garde : forfaits présentés sans stratégie tarifaire</div></div>
+      <div class="issue-body">
+        <div class="roast">"1 500 $" ça fait peur. "Seulement 10 versements de 150 $" ça rassure. C'est la même chose — mais la psychologie des prix existe pour une raison et ce site l'ignore complètement. Et puis waaayyy trop de texte.</div>
+        <p class="prob">Les forfaits sont listés en tableau plat sans mise en avant du meilleur rapport qualité-prix. Aucune option de paiement échelonné présentée. Les sections dépliantes ont les mêmes problèmes ergonomiques que partout ailleurs.</p>
+        <div class="fix">Solution appliquée : cartes forfaits avec badge "Recommandé" sur le meilleur choix, présentation en paiements mensuels, horaires clairs et collation incluse mis en avant.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Parascolaires : liste de mots sans images, sans fiches, sans inscription</div></div>
+      <div class="issue-body">
+        <div class="roast">"Je ne suis même pas là 😢" — sentiment exact d'un parent qui cherche les activités parascolaires sur le site actuel. Une liste de noms d'activités sur fond blanc en 2026. Et un catalogue PDF à télécharger (que personne ne télécharge jamais — personne ne veut télécharger un PDF juste pour vérifier un prix).</div>
+        <p class="prob">Pas une seule image des activités. Pas de fiche par activité. Pas d'inscription en ligne. Pas de Codeurs en Herbe qui est pourtant une nouveauté importante de l'école.</p>
+        <div class="fix">Solution appliquée : 12 cartes avec emoji, description, âges, groupes, programme complet, mini-galerie et bouton d'inscription. État ouvert/fermé contrôlé par une seule variable admin. Zéro catalogue PDF.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-h"></div><span class="tag tag-h">Important</span><div class="issue-title">Service à l'élève : page austère et peu accueillante</div></div>
+      <div class="issue-body">
+        <div class="roast">"Wayyy trop bleak. Not welcoming at all." Pour un service qui s'adresse à des parents souvent inquiets pour leur enfant, le ton doit être chaleureux et rassurant. Là, ça ressemble à une notice administrative.</div>
+        <p class="prob">La page est très sobre et ne dégage aucune chaleur pour un sujet qui demande de la bienveillance. Un parent qui cherche de l'aide pour son enfant a besoin d'être accueilli, pas juste informé.</p>
+        <div class="fix">Solution appliquée : page orthopédagogie avec ton bienveillant, processus en 3 étapes rassurantes, et message clair : "Chaque enfant apprend à son propre rythme — nous sommes là pour ça."</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ 06 GALERIE & TÉMOIGNAGES ══ -->
+  <div class="sec-hdr" style="margin-top:56px">
+    <div class="sec-num">06</div>
+    <div><div class="sec-name">Galerie &amp; Témoignages</div><div class="sec-sub">Le potentiel le plus gâché du site</div></div>
+  </div>
+  <div class="issues">
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">La galerie est un lien externe — l'école perd ses visiteurs</div></div>
+      <div class="issue-body">
+        <div class="roast">Cliquer sur "Galerie" envoie le visiteur sur un autre site. Toutes les interactions, toutes les données de visite, tous les moments de fierté offerts à une plateforme tierce. Le site ne voit jamais ce trafic. Pas de filtre par année, par activité, rien.</div>
+        <p class="prob">La galerie n'existe pas sur le site. Les parents ne peuvent pas naviguer par activité ou par année scolaire. Aucune façon d'organiser les souvenirs scolaires de leur enfant.</p>
+        <div class="fix">Solution appliquée : galerie intégrée avec filtres (Vie scolaire, Parascolaire, Sorties, Fêtes, Codeurs en Herbe), grille masonry avec hover overlays, et accès admin pour upload direct.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-c"></div><span class="tag tag-c">Critique</span><div class="issue-title">Témoignages : illisibles sur fond flou sans rapport</div></div>
+      <div class="issue-body">
+        <div class="roast">Des témoignages magnifiques (et sincères) noyés dans une police de 11px sur un fond photo décoratif sans aucun lien avec ce qui est dit. Autant les écrire à la main sur du papier quadrillé — ça aurait le même impact visuel.</div>
+        <p class="prob">Police trop petite, image de fond qui n'a aucun lien avec les témoignages, aucune attribution claire. Et il n'y a que des témoignages généraux — rien sur les parascolaires, la cafétéria, le service de garde.</p>
+        <div class="fix">Solution appliquée : cartes témoignages sur fond sombre avec 5 étoiles, typographie 16px, auteur et rôle identifiés. Section témoignages par catégorie prévue en Phase 2.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ 07 CONTACT & DONS ══ -->
+<div class="pg">
+  <div class="sec-hdr">
+    <div class="sec-num">07</div>
+    <div><div class="sec-name">Contact &amp; Dons</div><div class="sec-sub">Pas catastrophique — mais peut clairement mieux faire</div></div>
+  </div>
+  <div class="issues">
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-m"></div><span class="tag tag-m">Modéré</span><div class="issue-title">Page Contact : la carte vient avant les coordonnées</div></div>
+      <div class="issue-body">
+        <div class="roast">"Contact" sous-entend d'abord numéro et courriel. Montrer une grande carte Google Maps en premier, c'est répondre à la question "où êtes-vous?" avant même qu'on l'ait posée. Et la bibliothèque juste à côté? Le transport en commun? Rien.</div>
+        <p class="prob">L'ordre d'affichage est inversé par rapport aux besoins réels des utilisateurs. Les parents cherchent d'abord un numéro ou un courriel, pas une carte.</p>
+        <div class="fix">Solution appliquée : coordonnées de contact en priorité absolue (téléphone, courriel, heures), puis carte interactive avec bouton itinéraire, puis formulaire de contact avec sélecteur de sujet.</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-hdr"><div class="sev sev-m"></div><span class="tag tag-m">Modéré</span><div class="issue-title">Dons : redirection vers site tiers sans contexte</div></div>
+      <div class="issue-body">
+        <p class="prob">Le formulaire de dons redirige vers Zeffy. Même si leur interface est propre, les donateurs se retrouvent sur un site inconnu, ce qui diminue la confiance et réduit les conversions.</p>
+        <div class="fix">Solution appliquée Phase 1 : page dons avec tiers de contribution en cartes (25$, 100$, 250$) montrant l'impact concret de chaque montant. Zeffy utilisé en arrière-plan. Phase 2 : intégration native.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ 08 NOTRE SOLUTION ══ -->
+<div class="pg">
+  <div class="sec-hdr">
+    <div class="sec-num">08</div>
+    <div><div class="sec-name">Ce que le nouveau site apporte</div><div class="sec-sub">Chaque problème a déjà une solution dans la proposition</div></div>
+  </div>
+
+  <div class="sol-grid">
+    <div class="sol-card"><div class="sol-icon">🧭</div><div class="sol-title">Navigation fonctionnelle</div><div class="sol-desc">Tous les boutons mènent quelque part. Onglet actif mis en évidence. Menu hamburger mobile. Favicon. Chaque page accessible en 1–2 clics.</div></div>
+    <div class="sol-card"><div class="sol-icon">📅</div><div class="sol-title">Calendrier interactif</div><div class="sol-desc">Navigation mensuelle, clic sur les jours pour les détails, code couleur, vue annuelle complète 2025–2026. Accessible en 1 clic depuis l'accueil.</div></div>
+    <div class="sol-card"><div class="sol-icon">🔴</div><div class="sol-title">Système d'alertes d'urgence</div><div class="sol-desc">Bannière flottante rouge glass configurable depuis l'admin en 10 secondes. Types : urgence, fermeture, annonce, rappel. Mobile-first.</div></div>
+    <div class="sol-card"><div class="sol-icon">📰</div><div class="sol-title">Publications sociales</div><div class="sol-desc">Flux d'actualités dynamique sur l'accueil. L'admin crée un post, choisit Facebook/Instagram/LinkedIn, publie. Boutons réseaux sociaux sur chaque carte.</div></div>
+    <div class="sol-card"><div class="sol-icon">🌐</div><div class="sol-title">Bilinguisme FR/EN</div><div class="sol-desc">Toggle FR/EN dans la nav. L'Ouest-de-l'Île est bilingue — ouvrir l'école à toutes les familles anglophones du secteur est un avantage compétitif direct.</div></div>
+    <div class="sol-card"><div class="sol-icon">📱</div><div class="sol-title">Design mobile-first</div><div class="sol-desc">Plus de 70% du trafic vient du mobile. Grilles adaptatives, menu hamburger, alertes pleine largeur, polices fluides. Chaque composant conçu pour le téléphone d'abord.</div></div>
+    <div class="sol-card"><div class="sol-icon">⚽</div><div class="sol-title">12 activités parascolaires</div><div class="sol-desc">Toutes les activités du site actuel + Codeurs en Herbe. Fiches complètes, modal détaillé, inscription activable en 1 variable admin. Zéro catalogue PDF.</div></div>
+    <div class="sol-card"><div class="sol-icon">⚙️</div><div class="sol-title">Panneau d'administration</div><div class="sol-desc">Dashboard avec alertes, publications sociales, suivi des demandes d'admission et activité récente. Accessible en un clic depuis le menu.</div></div>
+  </div>
+</div>
+
+
+</body>
+</html>

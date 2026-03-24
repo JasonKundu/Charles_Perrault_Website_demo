@@ -1,0 +1,53 @@
+<!-- gallery.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie — École Charles-Perrault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/gallery.css">
+</head>
+<body>
+<div id="nav-mount"></div>
+<div class="ph dark">
+  <div class="container">
+    <div class="ph-eyebrow-lt">Nos moments</div>
+    <h1 class="display" style="color:#fff">Galerie <em style="color:#e8848a">photo.</em></h1>
+    <p>La vie à l'ECP en images — sorties, parascolaire, fêtes de fin d'année, journées sportives.</p>
+  </div>
+</div>
+<div class="section" style="background:var(--warm)">
+  <div class="container">
+    <div class="gallery-filters">
+      <button class="gf-btn active">Tout</button>
+      <button class="gf-btn">Vie scolaire</button>
+      <button class="gf-btn">Parascolaire</button>
+      <button class="gf-btn">Sorties</button>
+      <button class="gf-btn">Fêtes</button>
+      <button class="gf-btn">Codeurs en Herbe</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-card gal-bg1 span2" style="aspect-ratio:2/1"><div class="gal-ph"><div>🏃</div><div class="gal-ph-label">Journée sportive 2025</div></div><div class="gal-overlay"><div class="gal-lbl">Journée sportive · Printemps 2025</div></div></div>
+      <div class="gal-card gal-bg2"><div class="gal-ph"><div>🎨</div><div class="gal-ph-label">Arts plastiques</div></div><div class="gal-overlay"><div class="gal-lbl">Expo arts plastiques</div></div></div>
+      <div class="gal-card gal-bg3"><div class="gal-ph"><div>🎵</div><div class="gal-ph-label">Spectacle musique</div></div><div class="gal-overlay"><div class="gal-lbl">Concert de Noël 2025</div></div></div>
+      <div class="gal-card gal-bg4"><div class="gal-ph"><div>💻</div><div class="gal-ph-label">Codeurs en Herbe</div></div><div class="gal-overlay"><div class="gal-lbl">Atelier Codeurs en Herbe</div></div></div>
+      <div class="gal-card gal-bg5"><div class="gal-ph"><div>🏀</div><div class="gal-ph-label">Basketball filles</div></div><div class="gal-overlay"><div class="gal-lbl">Tournoi Basketball 2025</div></div></div>
+      <div class="gal-card gal-bg6"><div class="gal-ph"><div>🌱</div><div class="gal-ph-label">Sorties nature</div></div><div class="gal-overlay"><div class="gal-lbl">Sortie au parc Angrignon</div></div></div>
+      <div class="gal-card gal-bg7"><div class="gal-ph"><div>🎭</div><div class="gal-ph-label">Théâtre</div></div><div class="gal-overlay"><div class="gal-lbl">Pièce de théâtre 6e année</div></div></div>
+      <div class="gal-card gal-bg8 span2" style="aspect-ratio:2/1"><div class="gal-ph"><div>🎓</div><div class="gal-ph-label">Fin d'année</div></div><div class="gal-overlay"><div class="gal-lbl">Remise des diplômes · Juin 2025</div></div></div>
+    </div>
+  </div>
+</div>
+<div id="footer-mount"></div>
+<script src="../css/shared.js"></script>
+<script>
+document.querySelectorAll('.gf-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gf-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

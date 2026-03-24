@@ -1,0 +1,41 @@
+/* ═══════════════ EVENTS ═══════════════ */
+.events-full-grid { display: grid; grid-template-columns: 1fr 300px; gap: 36px; margin-top: 48px; align-items: start; }
+.event-big {
+  background: #fff; border-radius: var(--r);
+  border: 1.5px solid var(--gl); overflow: hidden;
+  margin-bottom: 20px; transition: all var(--tr);
+}
+.event-big:hover { border-color: var(--red); box-shadow: var(--sh-md); }
+.event-big-hdr {
+  background: var(--char); padding: 22px 28px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ebd-left    { display: flex; gap: 18px; align-items: center; }
+.ebd-day     { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 700; color: #e8848a; line-height: 1; }
+.ebd-mon     { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.4); }
+.ebd-yr      { font-size: 13px; color: rgba(255,255,255,.25); }
+.ebd-title   { font-size: 16px; font-weight: 600; color: #fff; }
+.event-big-body   { padding: 22px 28px; }
+.event-big-desc   { font-size: 14px; color: var(--gm); line-height: 1.65; }
+.event-big-meta   { font-size: 14px; color: var(--gm); line-height: 1.65; margin-top: 10px; }
+.event-big-footer { padding: 16px 28px; border-top: 1px solid var(--gl); display: flex; justify-content: flex-end; }
+.ebchip {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  padding: 4px 13px; border-radius: 99px;
+  background: var(--red-s); color: var(--red);
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.ebchip.gr { background: #f0fdf4; color: #166534; }
+.ebchip.am { background: #fef9c3; color: #713f12; }
+
+.ev-side-panel { background: #fff; border-radius: var(--r); border: 1.5px solid var(--gl); padding: 22px; }
+.evsp-title { font-size: 14px; font-weight: 600; color: var(--char); margin-bottom: 16px; }
+.evsp-item  { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gl); align-items: center; }
+.evsp-item:last-child { border-bottom: none; }
+.evsp-date-box { background: var(--red-s); border-radius: 8px; padding: 6px 10px; text-align: center; min-width: 48px; flex-shrink: 0; }
+.evsp-d { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--red); line-height: 1; }
+.evsp-m { font-size: 9px; text-transform: uppercase; letter-spacing: .08em; color: var(--gm); margin-top: 1px; }
+.evsp-name { font-size: 13px; font-weight: 600; color: var(--char); }
+.evsp-type { font-size: 11px; color: var(--gm); }
+
+@media (max-width: 900px) { .events-full-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,27 @@
+/* ═══════════════ SERVICES ═══════════════ */
+.svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.svc-card {
+  background: #fff; border-radius: var(--r);
+  padding: 30px 26px; border: 1.5px solid var(--gl);
+  transition: all var(--tr); cursor: pointer;
+  text-decoration: none; display: block; color: inherit;
+}
+.svc-card:hover { border-color: var(--red); transform: translateY(-4px); box-shadow: var(--sh-md); }
+.svc-icon {
+  width: 58px; height: 58px; border-radius: 14px;
+  background: var(--red-s); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 25px; margin-bottom: 18px; transition: background var(--tr);
+}
+.svc-card:hover .svc-icon { background: var(--red); }
+.svc-title { font-size: 17px; font-weight: 700; color: var(--char); margin-bottom: 9px; font-family: 'Playfair Display', serif; }
+.svc-desc  { font-size: 14px; color: var(--gm); line-height: 1.7; }
+.svc-link  {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--red);
+}
+.svc-link::after { content: '→'; transition: transform .2s; }
+.svc-card:hover .svc-link::after { transform: translateX(4px); }
+
+@media (max-width: 900px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .svc-grid { grid-template-columns: 1fr; } }
